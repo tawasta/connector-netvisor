@@ -11,7 +11,7 @@
                     type="object"
                     class="oe_highlight"
                     string="Send to Netvisor"
-                    invisible="netvisor_bind_ids or state != 'posted' or not netvisor_send"
+                    invisible="netvisor_bind_ids or state not in ('in_process', 'paid') or not netvisor_send"
                 />
             </button>
 
@@ -19,11 +19,11 @@
                 <group name="netvisor" colspan="2">
                     <field name="netvisor_send" widget="boolean_toggle" />
                     <field name="netvisor_bind_ids" invisible="not netvisor_bind_ids">
-                        <tree create="false" delete="false">
+                        <list create="false" delete="false">
                             <field name="backend_id" readonly="1" />
                             <field name="odoo_id" readonly="1" />
                             <field name="external_id" readonly="1" />
-                        </tree>
+                        </list>
                     </field>
                 </group>
             </group>

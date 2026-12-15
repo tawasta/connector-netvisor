@@ -1,4 +1,4 @@
-from odoo import _, fields, models
+from odoo import fields, models
 
 
 class NetvisorProduct(models.Model):
@@ -16,13 +16,10 @@ class NetvisorProduct(models.Model):
         ondelete="cascade",
     )
 
-    _sql_constraints = [
-        (
-            "odoo_uniq",
-            "unique(backend_id, odoo_id)",
-            "A Netvisor binding for this record already exists.",
-        ),
-    ]
+    _odoo_uniq = models.Constraint(
+        "unique(backend_id, odoo_id)",
+        "A Netvisor binding for this record already exists.",
+    )
 
     def netvisor_import_products(self, company=False):
         """
@@ -37,10 +34,9 @@ class NetvisorProduct(models.Model):
             self = self.with_context(company_id=backend.company_id.id)
 
         for record in records:
-            job_desc = _(
-                "Netvisor: import product '{}'".format(
-                    record.get("NetvisorKey") or record.get("Name")
-                )
+            job_desc = self.env._(
+                "Netvisor: import product '%(product)s'",
+                product=record.get("NetvisorKey") or record.get("Name"),
             )
             self.with_delay(description=job_desc).netvisor_import_product(
                 record.get("NetvisorKey"), backend.company_id
@@ -51,10 +47,13 @@ class NetvisorProduct(models.Model):
         Export all products to Netvisor
         :return:
         """
-        records = self.env["product.product"].search([])
+        # All products are exported on purpose
+        records = self.env["product.product"].search([("active", "=", True)])
 
         for record in records:
-            job_desc = _(f"Netvisor: export product '{record.display_name}'")
+            job_desc = self.env._(
+                "Netvisor: export product '%(product)s'", product=record.display_name
+            )
             self.with_delay(description=job_desc).netvisor_export_product(record)
 
     def netvisor_import_product(self, netvisor_key, company=False):

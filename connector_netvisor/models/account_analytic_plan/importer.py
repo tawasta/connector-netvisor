@@ -1,7 +1,5 @@
 import logging
 
-from odoo import _
-
 from odoo.addons.component.core import Component
 from odoo.addons.connector.exception import MappingError
 
@@ -31,7 +29,10 @@ class NetvisorDimensionImportMapper(Component):
             # As the response dict should always have at least netvisor_key and name,
             # this error should never trigger
             raise MappingError(
-                _("No netvisor key found for '{}'").format(dimension.get("Name"))
+                self.env._(
+                    "No netvisor key found for '%(dimension)s'",
+                    dimension=dimension.get("Name"),
+                )
             )
 
         # Search for an existing binding
@@ -41,7 +42,10 @@ class NetvisorDimensionImportMapper(Component):
             # Binding exists: update values
             existing_binding.odoo_id.write(values)
             existing_record = existing_binding.odoo_id
-            res = _(f"Updated values for dimension '{existing_binding.name}'")
+            res = self.env._(
+                "Updated values for dimension '%(dimension)s'",
+                dimension=existing_binding.name,
+            )
         else:
             # No existing binding
             binding_values = {"backend_id": backend.id, "external_id": netvisor_key}
@@ -54,14 +58,20 @@ class NetvisorDimensionImportMapper(Component):
                 binding_values["odoo_id"] = existing_record.id
                 netvisor_model.create(binding_values)
                 existing_record.write(values)
-                res = _(f"Updated values for dimension '{existing_record.name}'")
+                res = self.env._(
+                    "Updated values for dimension '%(dimension)s'",
+                    dimension=existing_record.name,
+                )
             else:
                 # No dimension found. Create a new dimension and binding
                 existing_record = odoo_model.create(values)
                 binding_values["odoo_id"] = existing_record.id
                 netvisor_model.create(binding_values)
 
-                res = _(f"Created a new dimension '{existing_record.display_name}'")
+                res = self.env._(
+                    "Created a new dimension '%(dimension)s'",
+                    dimension=existing_record.display_name,
+                )
 
         # Create individual jobs for creating the dimension items
         dimension_item = self.env["netvisor.dimension.item"]
@@ -76,8 +86,9 @@ class NetvisorDimensionImportMapper(Component):
 
         for item in dimension_detail:
             item["DimensionId"] = existing_record.id
-            job_desc = _(
-                "Netvisor: import dimension item '{}'".format(item.get("Name"))
+            job_desc = self.env._(
+                "Netvisor: import dimension item '%(item)s'",
+                item=item.get("Name"),
             )
             dimension_item.with_delay(
                 description=job_desc

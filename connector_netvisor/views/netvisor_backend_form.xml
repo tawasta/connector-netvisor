@@ -95,7 +95,7 @@
                                     name="purchase_invoices_import_group_import"
                                     string="Import"
                                 >
-                                    <p class="oe_grey oe_inline" colspan="2">
+                                    <p class="opacity-50 oe_inline" colspan="2">
                                         Import purchase invoices from Netvisor
                                     </p>
                                     <button
@@ -134,7 +134,7 @@
                         <page name="payments" string="Payments">
                             <group name="payments_group">
                                 <group name="payments_group_import" string="Import">
-                                    <p class="oe_grey oe_inline" colspan="2">
+                                    <p class="opacity-50 oe_inline" colspan="2">
                                         Import payments from Netvisor
                                     </p>
                                     <button
@@ -158,7 +158,7 @@
                         <page name="customers" string="Customers">
                             <group name="customers_group">
                                 <group name="customers_group_import" string="Import">
-                                    <p class="oe_grey oe_inline" colspan="2">
+                                    <p class="opacity-50 oe_inline" colspan="2">
                                         Import or update all customers from Netvisor.
                                         <br />
                                         Matching is done with business code, email, exact name.
@@ -193,7 +193,7 @@
                         <page name="supplier" string="Suppliers">
                             <group name="suppliers_group">
                                 <group name="suppliers_group_import" string="Import">
-                                    <p class="oe_grey oe_inline" colspan="2">
+                                    <p class="opacity-50 oe_inline" colspan="2">
                                         Import or update all suppliers from Netvisor.
                                         <br />
                                         If suppliers doesn't exist, one will be created.
@@ -232,7 +232,7 @@
                                     name="products_import_group_import"
                                     string="Import"
                                 >
-                                    <p class="oe_grey oe_inline" colspan="2">
+                                    <p class="opacity-50 oe_inline" colspan="2">
                                         Import or update all products from Netvisor.
                                         <br />
                                         Matching is done by internal code or exact name match.
@@ -268,7 +268,7 @@
                                     name="products_export_group_export"
                                     string="Export"
                                 >
-                                    <p class="oe_grey oe_inline" colspan="2">
+                                    <p class="opacity-50 oe_inline" colspan="2">
                                         Export or update all products to Netvisor.
                                         <br />
                                         If product doesn't exist, one will be created.
@@ -296,7 +296,7 @@
                         <page name="dimensions" string="Dimensions">
                             <group name="dimensions_group_import">
                                 <group name="dimensions_group_import" string="Import">
-                                    <p class="oe_grey oe_inline" colspan="2">
+                                    <p class="opacity-50 oe_inline" colspan="2">
                                         Import or update all dimensions from Netvisor.
                                         <br />
                                         If dimension doesn't exist, one will be created.

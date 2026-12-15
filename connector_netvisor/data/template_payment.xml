@@ -9,7 +9,7 @@
             <payment>
                 <!-- TODO: reference support <bankpaymentmessagetype>FinnishReference</bankpaymentmessagetype>-->
                 <bankpaymentmessagetype>FreeText</bankpaymentmessagetype>
-                <bankpaymentmessage t-esc="record.ref" />
+                <bankpaymentmessage t-esc="record.memo" />
                 <recipient>
                     <organizationcode
                         t-if="record.partner_id.company_registry"

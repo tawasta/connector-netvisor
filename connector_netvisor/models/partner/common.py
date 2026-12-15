@@ -1,4 +1,4 @@
-from odoo import _, fields, models
+from odoo import fields, models
 from odoo.tools import html2plaintext
 
 
@@ -49,7 +49,10 @@ class Partner(models.Model):
 
             if use_queue:
                 # Queued sending
-                job_desc = _(f"Netvisor: export customer '{record.display_name}'")
+                job_desc = self.env._(
+                    "Netvisor: export customer '%(customer)s'",
+                    customer=record.display_name,
+                )
                 netvisor_model.with_delay(
                     description=job_desc
                 ).netvisor_export_customer(record, company_id)
@@ -105,7 +108,6 @@ class Partner(models.Model):
             "vat",
             "company_registry",
             "phone",
-            "mobile",
             "email",
             "ref",
         ]

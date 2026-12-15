@@ -1,4 +1,4 @@
-from odoo import _, fields, models
+from odoo import fields, models
 
 
 class NetvisorDimension(models.Model):
@@ -16,13 +16,10 @@ class NetvisorDimension(models.Model):
         ondelete="cascade",
     )
 
-    _sql_constraints = [
-        (
-            "odoo_uniq",
-            "unique(backend_id, odoo_id)",
-            "A Netvisor binding for this dimension already exists.",
-        ),
-    ]
+    _odoo_uniq = models.Constraint(
+        "unique(backend_id, odoo_id)",
+        "A Netvisor binding for this dimension already exists.",
+    )
 
     def netvisor_import_dimensions(self):
         """
@@ -34,7 +31,10 @@ class NetvisorDimension(models.Model):
         records = backend._api_request_get(endpoint)
 
         for record in records:
-            job_desc = _("Netvisor: import dimension '{}'".format(record.get("Name")))
+            job_desc = self.env._(
+                "Netvisor: import dimension '%(dimension)s'",
+                dimension=record.get("Name"),
+            )
             self.with_delay(description=job_desc).netvisor_import_dimension(record)
 
     def netvisor_import_dimension(self, dimension):

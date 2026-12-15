@@ -1,4 +1,4 @@
-from odoo import _, fields, models
+from odoo import fields, models
 
 
 class Product(models.Model):
@@ -26,7 +26,10 @@ class Product(models.Model):
 
             if use_queue:
                 # Queued sending
-                job_desc = _(f"Netvisor: export product '{record.display_name}'")
+                job_desc = self.env._(
+                    "Netvisor: export product '%(product)s'",
+                    product=record.display_name,
+                )
                 netvisor_model.with_delay(description=job_desc).netvisor_export_product(
                     record, company_id
                 )

@@ -2,14 +2,14 @@
 <odoo>
 
     <record id="view_netvisor_backend_tree" model="ir.ui.view">
-        <field name="name">Netvisor backend tree view</field>
+        <field name="name">Netvisor backend list view</field>
         <field name="model">netvisor.backend</field>
         <field name="arch" type="xml">
-            <tree>
+            <list>
                 <field name="company_id" />
                 <field name="partner" />
                 <field name="partner_key" />
-            </tree>
+            </list>
         </field>
     </record>
 

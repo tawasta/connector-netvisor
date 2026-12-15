@@ -1,6 +1,6 @@
 import logging
 
-from odoo import _, fields
+from odoo import fields
 from odoo.exceptions import ValidationError
 
 from odoo.addons.component.core import Component
@@ -27,10 +27,10 @@ class NetvisorInvoiceExportMapper(Component):
         self._validate(record)
 
         if not record.netvisor_send:
-            return _("Netvisor sending is disabled for this invoice")
+            return self.env._("Netvisor sending is disabled for this invoice")
 
         if record.amount_total_signed == 0:
-            return _("Zero sum invoice. Skip sending")
+            return self.env._("Zero sum invoice. Skip sending")
 
         # Force record company for property fields
         company_id = False
@@ -55,7 +55,7 @@ class NetvisorInvoiceExportMapper(Component):
             # Require products for sale invoices
             if record.is_sale_document() and not line.product_id:
                 raise ValidationError(
-                    _(
+                    self.env._(
                         "Using product in invoice lines is mandatory! "
                         "Please add a product to all invoice lines"
                     )
@@ -81,7 +81,9 @@ class NetvisorInvoiceExportMapper(Component):
             [(r.id, (r.root_plan_id.name, r.name)) for r in analytic_accounts]
         )
         for line in record.invoice_line_ids:
-            msg = _("Only 100% analytic distribution is supported by Netvisor!")
+            msg = self.env._(
+                "Only 100% analytic distribution is supported by Netvisor!"
+            )
             if line.analytic_distribution:
                 for ad in line.analytic_distribution.values():
                     if ad != 100.0:
@@ -99,7 +101,7 @@ class NetvisorInvoiceExportMapper(Component):
         else:
             template = False
             raise ValidationError(
-                _("Only customer and supplier invoices are supported")
+                self.env._("Only customer and supplier invoices are supported")
             )
 
         qweb = self.env["ir.qweb"].with_context(
@@ -121,9 +123,12 @@ class NetvisorInvoiceExportMapper(Component):
 
         if binding and not update_allowed:
             _logger.info(
-                _(f"Updating invoices is disabled. Not sending '{record.name}'.")
+                self.env._(
+                    "Updating invoices is disabled. Not sending '%(invoice)s'.",
+                    invoice=record.name,
+                )
             )
-            return _("Updating invoices to Netvisor is not allowed")
+            return self.env._("Updating invoices to Netvisor is not allowed")
 
         if binding:
             # Update invoice
@@ -134,14 +139,17 @@ class NetvisorInvoiceExportMapper(Component):
                 # set it as the first date of this month
                 first_day = fields.Date.today().replace(day=1)
                 if record.date < first_day:
-                    record.date = first_day
+                    # The date of a posted move is readonly by default
+                    record.with_context(skip_readonly_check=True).date = first_day
 
                 endpoint = "purchaseinvoicepostingdata.nv"
                 template = "connector_netvisor.netvisor_purchaseinvoicepostingdata"
 
+                # Account codes are company dependent
+                invoice = binding.with_company(record.company_id)
                 xml_string = qweb._render(
                     template,
-                    {"invoice": binding, "backend": backend, "dimensions": dimensions},
+                    {"invoice": invoice, "backend": backend, "dimensions": dimensions},
                 )
                 _logger.info(
                     f"Sending purchase invoice posting data for '{record.name}'"
@@ -149,15 +157,15 @@ class NetvisorInvoiceExportMapper(Component):
 
             backend._api_request_post(endpoint, xml_string)
 
-            msg = _(f"Updated invoice '{record.name}'")
+            msg = self.env._("Updated invoice '%(invoice)s'", invoice=record.name)
         else:
             endpoint = f"{endpoint}?method=add"
 
             if record.netvisor_sent:
-                msg = _(
-                    "It seems like this invoice was already sent to Netvisor on '%s'. "
-                    "Please contact support to proceed",
-                    record.netvisor_sent,
+                msg = self.env._(
+                    "It seems like this invoice was already sent to Netvisor "
+                    "on '%(date)s'. Please contact support to proceed",
+                    date=record.netvisor_sent,
                 )
                 raise ValidationError(msg)
 
@@ -177,9 +185,6 @@ class NetvisorInvoiceExportMapper(Component):
                 raise
 
             if res:
-                # Reset "send and print values"
-                # to mute the "invoice is being sent"-message
-                record.send_and_print_values = False
                 # Create a binding between Odoo invoice and Netvisor invoice
                 binding = binding_model.create(
                     {
@@ -189,18 +194,22 @@ class NetvisorInvoiceExportMapper(Component):
                     }
                 )
 
-                msg = _("Exported invoice '%s' to Netvisor", record.display_name)
+                msg = self.env._(
+                    "Exported invoice '%(invoice)s' to Netvisor",
+                    invoice=record.display_name,
+                )
                 record.message_post(body=msg)
             else:
                 raise ValidationError(
-                    _(
+                    self.env._(
                         "Something went wrong when exporting invoice. "
                         "Please see log for more details"
                     )
                 )
 
         # Save sent XML for debugging purposes
-        xml_name = "%s_netvisor_salesinvoice.xml" % (record.name.replace("/", "_"))
+        record_name = (record.name or "/").replace("/", "_")
+        xml_name = f"{record_name}_netvisor_salesinvoice.xml"
         xml_string = "<?xml version='1.0' encoding='UTF-8'?>" + xml_string
         self.env["ir.attachment"].create(
             {
@@ -213,12 +222,17 @@ class NetvisorInvoiceExportMapper(Component):
         )
 
         # Update Odoo invoice information
-        job_desc = _(f"Import invoice details for {binding.odoo_id.name}")
+        job_desc = self.env._(
+            "Import invoice details for %(invoice)s", invoice=binding.odoo_id.name
+        )
         binding.with_delay(description=job_desc).netvisor_import_status(binding.odoo_id)
 
         if binding.reversed_entry_id:
             # Match credit note to the original invoice
-            job_desc = _(f"Mark invoice {binding.reversed_entry_id.name} as reversed")
+            job_desc = self.env._(
+                "Mark invoice %(invoice)s as reversed",
+                invoice=binding.reversed_entry_id.name,
+            )
 
             binding.with_delay(description=job_desc).netvisor_match_credit_note()
 
@@ -226,26 +240,33 @@ class NetvisorInvoiceExportMapper(Component):
 
     def _validate(self, record):
         for line in record.invoice_line_ids:
-            if line.display_type in ["line_section", "line_note"]:
+            if line.display_type in ["line_section", "line_subsection", "line_note"]:
                 continue
 
             # Check if there are multiple taxes per line
             taxes = line.tax_ids
             if len(taxes) > 1:
                 raise ValidationError(
-                    _(f"Please define only one tax for invoice line '{line.name}'")
+                    self.env._(
+                        "Please define only one tax for invoice line '%(line)s'",
+                        line=line.name,
+                    )
                 )
             elif len(taxes) < 1:
                 raise ValidationError(
-                    _(f"Please define one tax for invoice line '{line.name}'")
+                    self.env._(
+                        "Please define one tax for invoice line '%(line)s'",
+                        line=line.name,
+                    )
                 )
 
             tax = taxes[0]
 
             if tax.netvisor_code == "-":
-                err = _(
-                    f"The tax '{tax.name}' is misconfigured. "
-                    "Please configure 'Netvisor VAT code' for that"
+                err = self.env._(
+                    "The tax '%(tax)s' is misconfigured. "
+                    "Please configure 'Netvisor VAT code' for that",
+                    tax=tax.name,
                 )
                 raise ValidationError(err)
 
@@ -270,7 +291,10 @@ class NetvisorInvoiceExportMapper(Component):
 
         values = {}
         for binding in record.netvisor_bind_ids:
-            endpoint = f"updatesalesinvoicestatus.nv?netvisorkey={binding.external_id}&status={netvisor_status}"
+            endpoint = (
+                f"updatesalesinvoicestatus.nv?netvisorkey={binding.external_id}"
+                f"&status={netvisor_status}"
+            )
             binding.backend_id._api_request_post(endpoint, values)
 
         record.netvisor_status = netvisor_status
@@ -291,7 +315,7 @@ class NetvisorInvoiceExportMapper(Component):
         if reversed_entry and reversed_entry.netvisor_bind_ids:
             if len(reversed_entry.netvisor_bind_ids) > 1:
                 raise ValidationError(
-                    _("Multiple bindings for one invoice is not supported.")
+                    self.env._("Multiple bindings for one invoice is not supported.")
                 )
             reversed_binding = reversed_entry.netvisor_bind_ids[0]
             backend = binding.backend_id
@@ -310,7 +334,7 @@ class NetvisorInvoiceExportMapper(Component):
                     _logger.warning(e)
                     # TODO: put "mark as paid" logic behind a setting,
                     # if it's necessary at all
-                    return _("The invoice doesn't have a voucher in Netvisor")
+                    return self.env._("The invoice doesn't have a voucher in Netvisor")
 
                     # A credit note without a voucher cannot be allocated
                     # Just mark the invoice as paid
@@ -321,6 +345,6 @@ class NetvisorInvoiceExportMapper(Component):
                     raise
 
         else:
-            res = _("No refunded invoice to match")
+            res = self.env._("No refunded invoice to match")
 
         return res

@@ -1,12 +1,12 @@
 <?xml version="1.0" ?>
 <odoo>
     <record id="view_invoice_tree" model="ir.ui.view">
-        <field name="name">account.move.tree.netvisor</field>
+        <field name="name">account.move.list.netvisor</field>
         <field name="model">account.move</field>
         <field name="inherit_id" ref="account.view_invoice_tree" />
         <field name="arch" type="xml">
 
-            <field name="state" position="after">
+            <field name="status_in_payment" position="after">
                 <field
                     name="payment_state"
                     string="Payment"

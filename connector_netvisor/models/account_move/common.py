@@ -1,6 +1,6 @@
 import logging
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools import html2plaintext
 
@@ -55,6 +55,12 @@ class AccountMove(models.Model):
         "This is preferred when sending invoices programmatically or in a batch",
     )
 
+    # Core "sending_data" can't be used for this:
+    # the core cron would send the invoice to the customer by email
+    netvisor_being_sent = fields.Boolean(
+        string="Being sent to Netvisor", readonly=True, copy=False
+    )
+
     attachment_ids = fields.Many2many(
         comodel_name="ir.attachment",
         string="Attachments",
@@ -77,6 +83,15 @@ class AccountMove(models.Model):
             else:
                 super(AccountMove, record)._compute_name()
 
+    @api.depends("netvisor_being_sent")
+    def _compute_is_being_sent(self):
+        res = super()._compute_is_being_sent()
+
+        for record in self.filtered("netvisor_being_sent"):
+            record.is_being_sent = True
+
+        return res
+
     def _compute_attachment_ids(self):
         ir_attachment = self.env["ir.attachment"]
         for record in self:
@@ -98,9 +113,11 @@ class AccountMove(models.Model):
 
     @api.depends("date", "auto_post")
     def _compute_hide_post_button(self):
-        super()._compute_hide_post_button()
+        res = super()._compute_hide_post_button()
         for record in self.filtered("netvisor_send"):
             record.hide_post_button = record.netvisor_send
+
+        return res
 
     def _compute_show_reset_to_draft_button(self):
         # Disallow resetting invoice to draft if Netvisor binding exists
@@ -153,15 +170,13 @@ class AccountMove(models.Model):
                     and record.netvisor_status == "unsent"
                 ):
                     # When invoice is set as sent
-                    job_desc = _(f"Set invoice '{record.name}' as sent in Netvisor")
+                    job_desc = self.env._(
+                        "Set invoice '%(invoice)s' as sent in Netvisor",
+                        invoice=record.name,
+                    )
                     record.with_delay(
                         description=job_desc
                     ).action_netvisor_export_status()
-
-        if vals.get("payment_id"):
-            for record in self.filtered(lambda r: r.is_entry()):
-                # Send the payment to Netvisor
-                record.payment_id.action_netvisor_export_record(use_queue=True)
 
         return res
 
@@ -172,9 +187,10 @@ class AccountMove(models.Model):
         """
         for record in self:
             if not record.partner_id.netvisor_bind_ids and not record.partner_id.ref:
-                msg = _(
-                    "Partner '%s' is missing a partner reference. Please add one",
-                    record.partner_id.name,
+                msg = self.env._(
+                    "Partner '%(partner)s' is missing a partner reference. "
+                    "Please add one",
+                    partner=record.partner_id.name,
                 )
                 raise ValidationError(msg)
 
@@ -195,19 +211,17 @@ class AccountMove(models.Model):
                         company_id=record.company_id.id
                     )
 
-                job_desc = _(
-                    f"Netvisor: send invoice {record.name} [Odoo ID: {record.id}]"
+                job_desc = self.env._(
+                    "Netvisor: send invoice %(invoice)s [Odoo ID: %(invoice_id)s]",
+                    invoice=record.name,
+                    invoice_id=record.id,
                 )
                 netvisor_model.with_delay(description=job_desc).netvisor_export_invoice(
                     record
                 )
-                # Set "send and print values" for the invoice,
-                # so it's being treated as it was being sent
+                # Treat the invoice as it was being sent
                 # (to prevent trying to send the same invoice again)
-                record.send_and_print_values = {
-                    "sp_partner_id": self.env.user.partner_id.id,
-                    "sp_user_id": self.env.user.id,
-                }
+                record.netvisor_being_sent = True
 
     def action_netvisor_import_invoice(self):
         """
@@ -229,8 +243,9 @@ class AccountMove(models.Model):
             netvisor_model.netvisor_import_status(self)
         else:
             for record in self:
-                job_desc = _(
-                    f"Netvisor: import invoice status for '{record.display_name}'"
+                job_desc = self.env._(
+                    "Netvisor: import invoice status for '%(invoice)s'",
+                    invoice=record.display_name,
                 )
                 netvisor_model.with_delay(description=job_desc).netvisor_import_status(
                     record
@@ -246,8 +261,9 @@ class AccountMove(models.Model):
             netvisor_model.netvisor_export_status(self)
         else:
             for record in self:
-                job_desc = _(
-                    f"Netvisor: export invoice status for '{record.display_name}'"
+                job_desc = self.env._(
+                    "Netvisor: export invoice status for '%(invoice)s'",
+                    invoice=record.display_name,
                 )
                 netvisor_model.with_delay(description=job_desc).netvisor_export_status(
                     record
@@ -259,9 +275,10 @@ class AccountMove(models.Model):
             record.netvisor_sent = False
 
             for binding in self.netvisor_bind_ids:
-                msg = _(
-                    "Removed Netvisor invoice binding for Netvisor id '%s'",
-                    binding.external_id,
+                msg = self.env._(
+                    "Removed Netvisor invoice binding "
+                    "for Netvisor id '%(netvisor_id)s'",
+                    netvisor_id=binding.external_id,
                 )
                 record.message_post(body=msg)
                 binding.sudo().unlink()
@@ -290,8 +307,10 @@ class AccountMove(models.Model):
         #  if Odoo is not in sync with Netvisor sequence
         #  E.g. invoices have been created in Netvisor
         for sales_invoice in sale_invoices:
-            if sales_invoice.name[0:3] != "INV":
-                new_name = f"INV/{sales_invoice.name}"
+            # An invoice left in draft (future date) has no name instead of "/"
+            current_name = sales_invoice.name or "/"
+            if current_name[0:3] != "INV":
+                new_name = f"INV/{current_name}"
                 i = 1
                 while self.search([("name", "=", new_name)]):
                     # If there is an overlapping name, add a sequence number
@@ -314,12 +333,13 @@ class AccountMove(models.Model):
         """
         for record in self:
             if record.netvisor_bind_ids:
-                msg = _(
+                msg = self.env._(
                     "Cannot reset to draft, invoice is already sent to Netvisor. "
                     "Please use 'Unlink Netvisor invoice' first."
                 )
                 raise ValidationError(msg)
             else:
                 record.netvisor_sent = False
+                record.netvisor_being_sent = False
 
         return super().button_draft()

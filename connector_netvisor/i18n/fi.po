@@ -913,29 +913,29 @@ msgstr ""
 #. odoo-python
 #: code:addons/connector_netvisor/models/account_analytic_plan/importer.py:0
 #, python-format
-msgid "Created a new dimension '{}'"
-msgstr "Luotu uusi dimensio '{}'"
+msgid "Created a new dimension '%(dimension)s'"
+msgstr "Luotu uusi dimensio '%(dimension)s'"
 
 #. module: connector_netvisor
 #. odoo-python
 #: code:addons/connector_netvisor/models/account_analytic_account/importer.py:0
 #, python-format
-msgid "Created a new dimension item '{}'"
-msgstr "Luotu uusi dimensiokohde '{}'"
+msgid "Created a new dimension item '%(item)s'"
+msgstr "Luotu uusi dimensiokohde '%(item)s'"
 
 #. module: connector_netvisor
 #. odoo-python
 #: code:addons/connector_netvisor/models/partner/importer.py:0
 #, python-format
-msgid "Created a new partner '{}' with ID {}"
-msgstr "Luotu uusi kumppani \"{}\" tunnuksella {}"
+msgid "Created a new partner '%(partner)s' with ID %(partner_id)s"
+msgstr "Luotu uusi kumppani \"%(partner)s\" tunnuksella %(partner_id)s"
 
 #. module: connector_netvisor
 #. odoo-python
 #: code:addons/connector_netvisor/models/product/importer.py:0
 #, python-format
-msgid "Created a new product '{}'"
-msgstr "Luotu uusi tuote '{}'"
+msgid "Created a new product '%(product)s'"
+msgstr "Luotu uusi tuote '%(product)s'"
 
 #. module: connector_netvisor
 #: model:ir.model.fields,field_description:connector_netvisor.field_netvisor_backend__create_uid
@@ -963,23 +963,23 @@ msgstr "Luotu"
 #. odoo-python
 #: code:addons/connector_netvisor/models/partner/exporter.py:0
 #, python-format
-msgid "Created partner '{}'"
-msgstr "Luotu kumppani '{}'"
+msgid "Created partner '%(partner)s'"
+msgstr "Luotu kumppani '%(partner)s'"
 
 #. module: connector_netvisor
 #. odoo-python
 #: code:addons/connector_netvisor/models/account_payment/exporter.py:0
 #: code:addons/connector_netvisor/models/account_payment/importer.py:0
 #, python-format
-msgid "Created payment '{}'"
-msgstr "Luotu maksu '{}'"
+msgid "Created payment '%(payment)s'"
+msgstr "Luotu maksu '%(payment)s'"
 
 #. module: connector_netvisor
 #. odoo-python
 #: code:addons/connector_netvisor/models/product/exporter.py:0
 #, python-format
-msgid "Created product '{}'"
-msgstr "Luotu tuote '{}'"
+msgid "Created product '%(product)s'"
+msgstr "Luotu tuote '%(product)s'"
 
 #. module: connector_netvisor
 #: model:ir.model.fields,field_description:connector_netvisor.field_netvisor_dimension_item__credit
@@ -1537,8 +1537,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/connector_netvisor/models/account_move/exporter.py:0
 #, python-format
-msgid "Exported invoice '%s' to Netvisor"
-msgstr ""
+msgid "Exported invoice '%(invoice)s' to Netvisor"
+msgstr "Lasku '%(invoice)s' viety Netvisoriin"
 
 #. module: connector_netvisor
 #. odoo-python
@@ -1664,16 +1664,16 @@ msgstr ""
 #. odoo-python
 #: code:addons/connector_netvisor/models/account_payment/importer.py:0
 #, python-format
-msgid "Found more than one invoice {}"
-msgstr ""
+msgid "Found more than one invoice %(invoice)s"
+msgstr "Laskuja %(invoice)s löytyi enemmän kuin yksi"
 
 #. module: connector_netvisor
 #. odoo-python
 #: code:addons/connector_netvisor/models/partner/importer.py:0
 #: code:addons/connector_netvisor/models/product/importer.py:0
 #, python-format
-msgid "Found multiple matching records: {} with values {}"
-msgstr ""
+msgid "Found multiple matching records: %(records)s with values %(values)s"
+msgstr "Löytyi useita vastaavia tietueita: %(records)s arvoilla %(values)s"
 
 #. module: connector_netvisor
 #: model:ir.model.fields,field_description:connector_netvisor.field_netvisor_product__free_qty
@@ -1931,8 +1931,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/connector_netvisor/models/account_move/exporter.py:0
 #, python-format
-msgid "Import invoice details for {}"
-msgstr ""
+msgid "Import invoice details for %(invoice)s"
+msgstr "Tuo laskun %(invoice)s tiedot"
 
 #. module: connector_netvisor
 #: model_terms:ir.ui.view,arch_db:connector_netvisor.view_move_form
@@ -2315,8 +2315,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/connector_netvisor/models/account_move/binding.py:0
 #, python-format
-msgid "Invoices to pay: {}"
-msgstr ""
+msgid "Invoices to pay: %(invoices)s"
+msgstr "Maksettavat laskut: %(invoices)s"
 
 #. module: connector_netvisor
 #: model:ir.model.fields,help:connector_netvisor.field_netvisor_payment__reconciled_bill_ids
@@ -2424,8 +2424,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/connector_netvisor/models/account_move/exporter.py:0
 #, python-format
-msgid "It seems like this invoice was already sent to Netvisor on '%s'. Please contact support to proceed"
-msgstr ""
+msgid "It seems like this invoice was already sent to Netvisor on '%(date)s'. Please contact support to proceed"
+msgstr "Tämä lasku näyttää olevan jo lähetetty Netvisoriin '%(date)s'. Ota yhteyttä tukeen jatkaaksesi"
 
 #. module: connector_netvisor
 #: model:ir.model.fields,field_description:connector_netvisor.field_netvisor_partner__function
@@ -2555,15 +2555,15 @@ msgstr ""
 #. odoo-python
 #: code:addons/connector_netvisor/models/netvisor_backend.py:0
 #, python-format
-msgid "Making a GET request to endpoint {}"
-msgstr ""
+msgid "Making a GET request to endpoint %(endpoint)s"
+msgstr "Tehdään GET-pyyntö päätepisteeseen %(endpoint)s"
 
 #. module: connector_netvisor
 #. odoo-python
 #: code:addons/connector_netvisor/models/netvisor_backend.py:0
 #, python-format
-msgid "Making a POST request to endpoint {}"
-msgstr ""
+msgid "Making a POST request to endpoint %(endpoint)s"
+msgstr "Tehdään POST-pyyntö päätepisteeseen %(endpoint)s"
 
 #. module: connector_netvisor
 #: model:ir.model.fields,help:connector_netvisor.field_netvisor_payment__payment_method_line_id
@@ -2620,8 +2620,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/connector_netvisor/models/account_move/exporter.py:0
 #, python-format
-msgid "Mark invoice {} as reversed"
-msgstr ""
+msgid "Mark invoice %(invoice)s as reversed"
+msgstr "Merkitse lasku %(invoice)s hyvitetyksi"
 
 #. module: connector_netvisor
 #: model:ir.model.fields,field_description:connector_netvisor.field_netvisor_invoice__medium_id
@@ -2795,6 +2795,48 @@ msgid "Netvisor API response could not be parsed!"
 msgstr ""
 
 #. module: connector_netvisor
+#. odoo-python
+#: code:addons/connector_netvisor/models/netvisor_backend.py:0
+#, python-format
+msgid "Netvisor API request failed: %(error)s"
+msgstr "Netvisorin rajapintapyyntö epäonnistui: %(error)s"
+
+#. module: connector_netvisor
+#. odoo-python
+#: code:addons/connector_netvisor/models/netvisor_backend.py:0
+#, python-format
+msgid "Netvisor API request timed out: %(error)s"
+msgstr "Netvisorin rajapintapyyntö aikakatkaistiin: %(error)s"
+
+#. module: connector_netvisor
+#. odoo-python
+#: code:addons/connector_netvisor/models/partner/exporter.py:0
+#, python-format
+msgid "Multiple partners found with the same reference '%(reference)s'. Cannot determine the correct Netvisor customer to update."
+msgstr "Samalla viitteellä '%(reference)s' löytyi useita kumppaneita. Päivitettävää Netvisor-asiakasta ei voida päätellä."
+
+#. module: connector_netvisor
+#. odoo-python
+#: code:addons/connector_netvisor/models/account_payment/exporter.py:0
+#, python-format
+msgid "Payment %(payment)s sent to Netvisor"
+msgstr "Maksu %(payment)s lähetetty Netvisoriin"
+
+#. module: connector_netvisor
+#. odoo-python
+#: code:addons/connector_netvisor/models/account_move/importer.py:0
+#, python-format
+msgid "Updated invoice number to %(number)s"
+msgstr "Laskun numeroksi päivitetty %(number)s"
+
+#. module: connector_netvisor
+#. odoo-python
+#: code:addons/connector_netvisor/models/account_move/importer.py:0
+#, python-format
+msgid "Updated payment reference to %(reference)s"
+msgstr "Maksuviitteeksi päivitetty %(reference)s"
+
+#. module: connector_netvisor
 #: model:ir.model.fields,field_description:connector_netvisor.field_netvisor_binding__backend_id
 #: model:ir.model.fields,field_description:connector_netvisor.field_netvisor_dimension__backend_id
 #: model:ir.model.fields,field_description:connector_netvisor.field_netvisor_dimension_item__backend_id
@@ -2957,135 +2999,135 @@ msgstr "Netvisor: Päivitä laskun status"
 #. odoo-python
 #: code:addons/connector_netvisor/models/partner/common.py:0
 #, python-format
-msgid "Netvisor: export customer '{}'"
-msgstr "Netvisor: vie asiakas '{}'"
+msgid "Netvisor: export customer '%(customer)s'"
+msgstr "Netvisor: vie asiakas '%(customer)s'"
 
 #. module: connector_netvisor
 #. odoo-python
 #: code:addons/connector_netvisor/models/account_move/common.py:0
 #, python-format
-msgid "Netvisor: export invoice status for '{}'"
-msgstr "Netvisor: vie tila laskulle '{}'"
+msgid "Netvisor: export invoice status for '%(invoice)s'"
+msgstr "Netvisor: vie tila laskulle '%(invoice)s'"
 
 #. module: connector_netvisor
 #. odoo-python
 #: code:addons/connector_netvisor/models/account_payment/common.py:0
 #, python-format
-msgid "Netvisor: export payment '{}' [Odoo ID: {}]"
-msgstr ""
+msgid "Netvisor: export payment '%(payment)s' [Odoo ID: %(payment_id)s]"
+msgstr "Netvisor: vie maksu '%(payment)s' [Odoo ID: %(payment_id)s]"
 
 #. module: connector_netvisor
 #. odoo-python
 #: code:addons/connector_netvisor/models/product/binding.py:0
 #: code:addons/connector_netvisor/models/product/common.py:0
 #, python-format
-msgid "Netvisor: export product '{}'"
-msgstr "Netvisor: vie tuote '{}'"
+msgid "Netvisor: export product '%(product)s'"
+msgstr "Netvisor: vie tuote '%(product)s'"
 
 #. module: connector_netvisor
 #. odoo-python
 #: code:addons/connector_netvisor/models/netvisor_backend.py:0
 #, python-format
-msgid "Netvisor: export products for {}"
-msgstr "Netvisor: vie tuotteet yritykselle {}"
+msgid "Netvisor: export products for %(company)s"
+msgstr "Netvisor: vie tuotteet yritykselle %(company)s"
 
 #. module: connector_netvisor
 #. odoo-python
 #: code:addons/connector_netvisor/models/partner/binding.py:0
 #, python-format
-msgid "Netvisor: import customer '{}'"
-msgstr "Netvisor: tuo asiakas '{}'"
+msgid "Netvisor: import customer '%(customer)s'"
+msgstr "Netvisor: tuo asiakas '%(customer)s'"
 
 #. module: connector_netvisor
 #. odoo-python
 #: code:addons/connector_netvisor/models/netvisor_backend.py:0
 #, python-format
-msgid "Netvisor: import customers for {}"
-msgstr "Netvisor: tuo asiakkaat yritykselle {}"
+msgid "Netvisor: import customers for %(company)s"
+msgstr "Netvisor: tuo asiakkaat yritykselle %(company)s"
 
 #. module: connector_netvisor
 #. odoo-python
 #: code:addons/connector_netvisor/models/account_analytic_plan/common.py:0
 #, python-format
-msgid "Netvisor: import dimension '{}'"
-msgstr "Netvisor: tuo dimensio '{}'"
+msgid "Netvisor: import dimension '%(dimension)s'"
+msgstr "Netvisor: tuo dimensio '%(dimension)s'"
 
 #. module: connector_netvisor
 #. odoo-python
 #: code:addons/connector_netvisor/models/account_analytic_plan/importer.py:0
 #, python-format
-msgid "Netvisor: import dimension item '{}'"
-msgstr "Netvisor: tuo dimensiokohde '{}'"
+msgid "Netvisor: import dimension item '%(item)s'"
+msgstr "Netvisor: tuo dimensiokohde '%(item)s'"
 
 #. module: connector_netvisor
 #. odoo-python
 #: code:addons/connector_netvisor/models/netvisor_backend.py:0
 #, python-format
-msgid "Netvisor: import dimensions for {}"
-msgstr "Netvisor: tuo dimensiot kohteelle {}"
+msgid "Netvisor: import dimensions for %(company)s"
+msgstr "Netvisor: tuo dimensiot yritykselle %(company)s"
 
 #. module: connector_netvisor
 #. odoo-python
 #: code:addons/connector_netvisor/models/account_move/common.py:0
 #, python-format
-msgid "Netvisor: import invoice status for '{}'"
-msgstr "Netvisor: tuo laskun tila kohteelle '{}'"
+msgid "Netvisor: import invoice status for '%(invoice)s'"
+msgstr "Netvisor: tuo laskun tila kohteelle '%(invoice)s'"
 
 #. module: connector_netvisor
 #. odoo-python
 #: code:addons/connector_netvisor/models/account_payment/binding.py:0
 #, python-format
-msgid "Netvisor: import payment for invoice '{}'"
-msgstr "Netvisor: tuo maksu laskulle '{}'"
+msgid "Netvisor: import payment for invoice '%(invoice)s'"
+msgstr "Netvisor: tuo maksu laskulle '%(invoice)s'"
 
 #. module: connector_netvisor
 #. odoo-python
 #: code:addons/connector_netvisor/models/product/binding.py:0
 #, python-format
-msgid "Netvisor: import product '{}'"
-msgstr "Netvisor: tuo tuote '{}'"
+msgid "Netvisor: import product '%(product)s'"
+msgstr "Netvisor: tuo tuote '%(product)s'"
 
 #. module: connector_netvisor
 #. odoo-python
 #: code:addons/connector_netvisor/models/netvisor_backend.py:0
 #, python-format
-msgid "Netvisor: import products for {}"
-msgstr "Netvisor: tuo tuotteet yritykselle {}"
+msgid "Netvisor: import products for %(company)s"
+msgstr "Netvisor: tuo tuotteet yritykselle %(company)s"
 
 #. module: connector_netvisor
 #. odoo-python
 #: code:addons/connector_netvisor/models/account_move/binding.py:0
 #, python-format
-msgid "Netvisor: import purchase invoice '{}'"
-msgstr ""
+msgid "Netvisor: import purchase invoice '%(invoice)s'"
+msgstr "Netvisor: tuo ostolasku '%(invoice)s'"
 
 #. module: connector_netvisor
 #. odoo-python
 #: code:addons/connector_netvisor/models/netvisor_backend.py:0
 #, python-format
-msgid "Netvisor: import purchase invoices for {}"
-msgstr ""
+msgid "Netvisor: import purchase invoices for %(company)s"
+msgstr "Netvisor: tuo ostolaskut yritykselle %(company)s"
 
 #. module: connector_netvisor
 #. odoo-python
 #: code:addons/connector_netvisor/models/partner/binding.py:0
 #, python-format
-msgid "Netvisor: import supplier '{}'"
-msgstr ""
+msgid "Netvisor: import supplier '%(supplier)s'"
+msgstr "Netvisor: tuo toimittaja '%(supplier)s'"
 
 #. module: connector_netvisor
 #. odoo-python
 #: code:addons/connector_netvisor/models/netvisor_backend.py:0
 #, python-format
-msgid "Netvisor: import suppliers for {}"
-msgstr ""
+msgid "Netvisor: import suppliers for %(company)s"
+msgstr "Netvisor: tuo toimittajat yritykselle %(company)s"
 
 #. module: connector_netvisor
 #. odoo-python
 #: code:addons/connector_netvisor/models/account_move/common.py:0
 #, python-format
-msgid "Netvisor: send invoice {} [Odoo ID: {}]"
-msgstr ""
+msgid "Netvisor: send invoice %(invoice)s [Odoo ID: %(invoice_id)s]"
+msgstr "Netvisor: lähetä lasku %(invoice)s [Odoo ID: %(invoice_id)s]"
 
 #. module: connector_netvisor
 #: model:ir.model.fields,field_description:connector_netvisor.field_netvisor_invoice__activity_calendar_event_id
@@ -3128,8 +3170,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/connector_netvisor/models/account_analytic_plan/importer.py:0
 #, python-format
-msgid "No netvisor key found for '{}'"
-msgstr ""
+msgid "No netvisor key found for '%(dimension)s'"
+msgstr "Netvisor-avainta ei löytynyt dimensiolle '%(dimension)s'"
 
 #. module: connector_netvisor
 #. odoo-python
@@ -3428,8 +3470,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/connector_netvisor/models/account_move/common.py:0
 #, python-format
-msgid "Partner '%s' is missing a partner reference. Please add one"
-msgstr ""
+msgid "Partner '%(partner)s' is missing a partner reference. Please add one"
+msgstr "Kumppanilta '%(partner)s' puuttuu viite. Lisää viite"
 
 #. module: connector_netvisor
 #: model:ir.model.fields,field_description:connector_netvisor.field_netvisor_partner__contract_ids
@@ -3570,8 +3612,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/connector_netvisor/models/account_move/binding.py:0
 #, python-format
-msgid "Payment values: {}"
-msgstr ""
+msgid "Payment values: %(values)s"
+msgstr "Maksun arvot: %(values)s"
 
 #. module: connector_netvisor
 #: model:ir.model,name:connector_netvisor.model_account_payment
@@ -3620,22 +3662,22 @@ msgstr ""
 #. odoo-python
 #: code:addons/connector_netvisor/models/netvisor_binding.py:0
 #, python-format
-msgid "Please configure a Netvisor backend for company {}."
-msgstr ""
+msgid "Please configure a Netvisor backend for company %(company)s."
+msgstr "Määritä Netvisor-taustajärjestelmä yritykselle %(company)s."
 
 #. module: connector_netvisor
 #. odoo-python
 #: code:addons/connector_netvisor/models/account_move/exporter.py:0
 #, python-format
-msgid "Please define one tax for invoice line '{}'"
-msgstr ""
+msgid "Please define one tax for invoice line '%(line)s'"
+msgstr "Määritä yksi vero laskuriville '%(line)s'"
 
 #. module: connector_netvisor
 #. odoo-python
 #: code:addons/connector_netvisor/models/account_move/exporter.py:0
 #, python-format
-msgid "Please define only one tax for invoice line '{}'"
-msgstr ""
+msgid "Please define only one tax for invoice line '%(line)s'"
+msgstr "Määritä vain yksi vero laskuriville '%(line)s'"
 
 #. module: connector_netvisor
 #. odoo-python
@@ -4023,8 +4065,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/connector_netvisor/models/account_move/common.py:0
 #, python-format
-msgid "Removed Netvisor invoice binding for Netvisor id '%s'"
-msgstr ""
+msgid "Removed Netvisor invoice binding for Netvisor id '%(netvisor_id)s'"
+msgstr "Poistettu Netvisor-laskun linkitys Netvisor-tunnukselta '%(netvisor_id)s'"
 
 #. module: connector_netvisor
 #: model:ir.model.fields,field_description:connector_netvisor.field_netvisor_product__reordering_max_qty
@@ -4314,6 +4356,13 @@ msgid "Send to netvisor"
 msgstr "Lähetä Netvisoriin"
 
 #. module: connector_netvisor
+#: model:ir.model.fields,field_description:connector_netvisor.field_account_bank_statement_line__netvisor_being_sent
+#: model:ir.model.fields,field_description:connector_netvisor.field_account_move__netvisor_being_sent
+#: model:ir.model.fields,field_description:connector_netvisor.field_netvisor_invoice__netvisor_being_sent
+msgid "Being sent to Netvisor"
+msgstr "Lähetetään Netvisoriin"
+
+#. module: connector_netvisor
 #: model:ir.model.fields,field_description:connector_netvisor.field_account_bank_statement_line__netvisor_sent
 #: model:ir.model.fields,field_description:connector_netvisor.field_account_move__netvisor_sent
 #: model:ir.model.fields,field_description:connector_netvisor.field_account_payment__netvisor_sent
@@ -4359,8 +4408,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/connector_netvisor/models/account_move/common.py:0
 #, python-format
-msgid "Set invoice '{}' as sent in Netvisor"
-msgstr "Aseta lasku \"{}\" lähetetyksi Netvisorissa"
+msgid "Set invoice '%(invoice)s' as sent in Netvisor"
+msgstr "Aseta lasku \"%(invoice)s\" lähetetyksi Netvisorissa"
 
 #. module: connector_netvisor
 #. odoo-python
@@ -4595,13 +4644,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:connector_netvisor.field_netvisor_invoice__state
 #: model:ir.model.fields,field_description:connector_netvisor.field_netvisor_payment__state
 msgid "Status"
-msgstr ""
-
-#. module: connector_netvisor
-#. odoo-python
-#: code:addons/connector_netvisor/models/account_move/importer.py:0
-#, python-format
-msgid "Status '{}' is up to date. Nothing to do"
 msgstr ""
 
 #. module: connector_netvisor
@@ -4926,8 +4968,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/connector_netvisor/models/account_move/exporter.py:0
 #, python-format
-msgid "The tax '{}' is misconfigured. Please configure 'Netvisor VAT code' for that"
-msgstr ""
+msgid "The tax '%(tax)s' is misconfigured. Please configure 'Netvisor VAT code' for that"
+msgstr "Vero '%(tax)s' on määritetty virheellisesti. Määritä sille Netvisorin ALV-koodi"
 
 #. module: connector_netvisor
 #: model:ir.model.fields,help:connector_netvisor.field_netvisor_product__property_account_creditor_price_difference
@@ -5265,8 +5307,8 @@ msgstr "Päivitä tila Netvisorista"
 #. odoo-python
 #: code:addons/connector_netvisor/models/netvisor_backend.py:0
 #, python-format
-msgid "Update status from Netvisor for invoice {}"
-msgstr "Päivitä laskun tila Netvisorista laskulle {}"
+msgid "Netvisor: import status for invoice %(invoice)s"
+msgstr ""
 
 #. module: connector_netvisor
 #: model_terms:ir.ui.view,arch_db:connector_netvisor.view_move_form
@@ -5275,73 +5317,66 @@ msgstr "Päivitä tila Netvisoriin"
 
 #. module: connector_netvisor
 #. odoo-python
-#: code:addons/connector_netvisor/models/account_move/importer.py:0
-#, python-format
-msgid "Updated details for {}"
-msgstr ""
-
-#. module: connector_netvisor
-#. odoo-python
 #: code:addons/connector_netvisor/models/account_move/exporter.py:0
 #, python-format
-msgid "Updated invoice '{}'"
-msgstr "Päivitetty lasku '{}'"
+msgid "Updated invoice '%(invoice)s'"
+msgstr "Päivitetty lasku '%(invoice)s'"
 
 #. module: connector_netvisor
 #. odoo-python
 #: code:addons/connector_netvisor/models/account_move/importer.py:0
 #, python-format
-msgid "Updated invoice with Odoo ID '{}'"
-msgstr ""
+msgid "Updated invoice with Odoo ID '%(invoice_id)s'"
+msgstr "Päivitetty lasku, jonka Odoo ID on '%(invoice_id)s'"
 
 #. module: connector_netvisor
 #. odoo-python
 #: code:addons/connector_netvisor/models/partner/exporter.py:0
 #, python-format
-msgid "Updated partner '{}'"
-msgstr "Päivitetty kumppani '{}'"
+msgid "Updated partner '%(partner)s'"
+msgstr "Päivitetty kumppani '%(partner)s'"
 
 #. module: connector_netvisor
 #. odoo-python
 #: code:addons/connector_netvisor/models/product/exporter.py:0
 #, python-format
-msgid "Updated product '{}'"
-msgstr "Päivitetty tuote '{}'"
+msgid "Updated product '%(product)s'"
+msgstr "Päivitetty tuote '%(product)s'"
 
 #. module: connector_netvisor
 #. odoo-python
 #: code:addons/connector_netvisor/models/account_move/importer.py:0
 #, python-format
-msgid "Updated status from '{}' to '{}'"
-msgstr "Päivitetty tila \"{}\" tilaan \"{}\""
+msgid "Updated Netvisor status from '%(old_status)s' to '%(new_status)s'"
+msgstr "Päivitetty Netvisor-tila \"%(old_status)s\" tilaan \"%(new_status)s\""
 
 #. module: connector_netvisor
 #. odoo-python
 #: code:addons/connector_netvisor/models/account_analytic_plan/importer.py:0
 #, python-format
-msgid "Updated values for dimension '{}'"
-msgstr ""
+msgid "Updated values for dimension '%(dimension)s'"
+msgstr "Päivitetty arvot dimensiolle '%(dimension)s'"
 
 #. module: connector_netvisor
 #. odoo-python
 #: code:addons/connector_netvisor/models/account_analytic_account/importer.py:0
 #, python-format
-msgid "Updated values for dimension item '{}'"
-msgstr ""
+msgid "Updated values for dimension item '%(item)s'"
+msgstr "Päivitetty arvot dimensiokohteelle '%(item)s'"
 
 #. module: connector_netvisor
 #. odoo-python
 #: code:addons/connector_netvisor/models/partner/importer.py:0
 #, python-format
-msgid "Updated values for partner '{}' with ID {}"
-msgstr ""
+msgid "Updated values for partner '%(partner)s' with ID %(partner_id)s"
+msgstr "Päivitetty arvot kumppanille '%(partner)s' tunnuksella %(partner_id)s"
 
 #. module: connector_netvisor
 #. odoo-python
 #: code:addons/connector_netvisor/models/product/importer.py:0
 #, python-format
-msgid "Updated values for product '{}'"
-msgstr ""
+msgid "Updated values for product '%(product)s'"
+msgstr "Päivitetty arvot tuotteelle '%(product)s'"
 
 #. module: connector_netvisor
 #. odoo-python
@@ -5361,8 +5396,8 @@ msgstr "Päivitetään laskun tila Netvisorista"
 #. odoo-python
 #: code:addons/connector_netvisor/models/account_move/exporter.py:0
 #, python-format
-msgid "Updating invoices is disabled. Not sending '{}'."
-msgstr "Laskujen päivittäminen on poistettu käytöstä. Ei lähetä laskua '{}'."
+msgid "Updating invoices is disabled. Not sending '%(invoice)s'."
+msgstr "Laskujen päivittäminen on poistettu käytöstä. Ei lähetä laskua '%(invoice)s'."
 
 #. module: connector_netvisor
 #. odoo-python
@@ -5375,15 +5410,15 @@ msgstr "Laskujen päivittäminen Netvisoriin ei ole sallittua"
 #. odoo-python
 #: code:addons/connector_netvisor/models/account_move/binding.py:0
 #, python-format
-msgid "Updating record.name Netvisor status to {}"
-msgstr ""
+msgid "Updating %(invoice)s Netvisor status to %(status)s"
+msgstr "Päivitetään laskun %(invoice)s Netvisor-tilaksi %(status)s"
 
 #. module: connector_netvisor
 #. odoo-python
 #: code:addons/connector_netvisor/models/netvisor_backend.py:0
 #, python-format
-msgid "Updating status for invoices: {}"
-msgstr "Tilan päivitys laskuille: {}"
+msgid "Updating status for invoices: %(invoices)s"
+msgstr "Tilan päivitys laskuille: %(invoices)s"
 
 #. module: connector_netvisor
 #: model:ir.model.fields,field_description:connector_netvisor.field_netvisor_payment__use_electronic_payment_method
@@ -5813,5 +5848,5 @@ msgstr ""
 #. odoo-python
 #: code:addons/connector_netvisor/models/account_payment/binding.py:0
 #, python-format
-msgid "{} payment import jobs done"
-msgstr ""
+msgid "%(count)s payment import jobs done"
+msgstr "%(count)s maksujen tuontityötä tehty"

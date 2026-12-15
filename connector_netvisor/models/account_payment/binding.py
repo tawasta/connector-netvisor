@@ -1,7 +1,7 @@
 import logging
 from decimal import Decimal
 
-from odoo import _, fields, models
+from odoo import fields, models
 
 _logger = logging.getLogger(__name__)
 
@@ -21,13 +21,10 @@ class NetvisorPayment(models.Model):
         ondelete="cascade",
     )
 
-    _sql_constraints = [
-        (
-            "odoo_uniq",
-            "unique(backend_id, odoo_id)",
-            "A Netvisor binding for this record already exists.",
-        ),
-    ]
+    _odoo_uniq = models.Constraint(
+        "unique(backend_id, odoo_id)",
+        "A Netvisor binding for this record already exists.",
+    )
 
     def netvisor_get_payment_by_name(self, name, company_id=False):
         """
@@ -66,10 +63,9 @@ class NetvisorPayment(models.Model):
         count = len(records)
 
         for record in records:
-            job_desc = _(
-                "Netvisor: import payment for invoice '{}'".format(
-                    record.get("InvoiceNumber").get("#text")
-                )
+            job_desc = self.env._(
+                "Netvisor: import payment for invoice '%(invoice)s'",
+                invoice=record.get("InvoiceNumber").get("#text"),
             )
 
             # Convert decimals to floats. Generally this isn't a great idea,
@@ -84,7 +80,7 @@ class NetvisorPayment(models.Model):
             )
 
         backend.payments_start_date = fields.Datetime.now()
-        return _(f"{count} payment import jobs done")
+        return self.env._("%(count)s payment import jobs done", count=count)
 
     def netvisor_import_payment(self, record, company_id=False):
         """

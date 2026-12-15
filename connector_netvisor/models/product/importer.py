@@ -1,6 +1,5 @@
 import logging
 
-from odoo import _
 from odoo.exceptions import ValidationError
 
 from odoo.addons.component.core import Component
@@ -50,11 +49,12 @@ class NetvisorProductImportMapper(Component):
             if existing_binding.backend_id.product_import_update:
                 # Binding exists: update values
                 existing_binding.odoo_id.with_context(skip_export=True).write(values)
-                return _(
-                    f"Updated values for product '{existing_binding.display_name}'"
+                return self.env._(
+                    "Updated values for product '%(product)s'",
+                    product=existing_binding.display_name,
                 )
             else:
-                return _("Did not update product due to importer settings")
+                return self.env._("Did not update product due to importer settings")
 
         # No existing binding
         binding_values = {"backend_id": backend.id, "external_id": netvisor_key}
@@ -71,9 +71,11 @@ class NetvisorProductImportMapper(Component):
 
         if existing_record and len(existing_record) > 1:
             raise ValidationError(
-                _(
+                self.env._(
                     "Found multiple matching records: "
-                    f"{existing_record.ids} with values {values}"
+                    "%(records)s with values %(values)s",
+                    records=str(existing_record.ids),
+                    values=str(values),
                 )
             )
 
@@ -84,8 +86,9 @@ class NetvisorProductImportMapper(Component):
 
             if existing_binding.backend_id.product_import_update:
                 existing_binding.with_context(skip_export=True).write(values)
-                return _(
-                    f"Updated values for product '{existing_binding.display_name}'"
+                return self.env._(
+                    "Updated values for product '%(product)s'",
+                    product=existing_binding.display_name,
                 )
         elif backend.product_import_create:
             # No product found. Create a new product and binding
@@ -93,9 +96,14 @@ class NetvisorProductImportMapper(Component):
             binding_values["odoo_id"] = existing_record.id
             netvisor_model.create(binding_values)
 
-            return _(f"Created a new product '{existing_record.display_name}'")
+            return self.env._(
+                "Created a new product '%(product)s'",
+                product=existing_record.display_name,
+            )
         else:
-            return _("Did not create or update product due to importer settings")
+            return self.env._(
+                "Did not create or update product due to importer settings"
+            )
 
     @mapping
     def name(self, record):
@@ -197,7 +205,6 @@ class NetvisorProductImportMapper(Component):
 
         if uom_id:
             res["uom_id"] = uom_id.id
-            res["uom_po_id"] = uom_id.id
 
         return res
 
@@ -237,8 +244,11 @@ class NetvisorProductImportMapper(Component):
 
         res = {}
 
-        account_id = self.env["account.account"].search(
-            [("code", "=", account_number)], limit=1
+        # Account codes are company dependent
+        account_id = (
+            self.env["account.account"]
+            .with_company(self.backend_record.company_id)
+            .search([("code", "=", account_number)], limit=1)
         )
 
         if account_id:

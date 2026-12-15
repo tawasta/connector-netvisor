@@ -7,7 +7,7 @@ from datetime import datetime, timedelta
 import httpx
 import xmltodict
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
 from odoo.addons.queue_job.exception import RetryableJobError
@@ -38,7 +38,6 @@ class NetvisorBackend(models.Model):
     )
 
     environment = fields.Selection(
-        string="Environment",
         selection=[
             ("test", "Test"),
             ("production", "Production"),
@@ -65,7 +64,6 @@ class NetvisorBackend(models.Model):
     )
 
     partner_key = fields.Char(
-        string="Partner Key",
         required=True,
     )
 
@@ -75,7 +73,6 @@ class NetvisorBackend(models.Model):
     )
 
     customer_key = fields.Char(
-        string="Customer Key",
         required=True,
     )
 
@@ -266,11 +263,15 @@ class NetvisorBackend(models.Model):
         :return: Parser response dict
         """
 
-        _logger.debug(_(f"Making a POST request to endpoint {endpoint}"))
+        _logger.debug(
+            self.env._(
+                "Making a POST request to endpoint %(endpoint)s", endpoint=endpoint
+            )
+        )
         _logger.debug(values)
 
         if self.environment == "disabled":
-            _logger.warning(_("Integration disabled. Not making the request"))
+            _logger.warning(self.env._("Integration disabled. Not making the request"))
             return {"error": "Integration is disabled"}
 
         if params is None:
@@ -289,7 +290,6 @@ class NetvisorBackend(models.Model):
             post_kwargs["data"] = values
         else:
             post_kwargs["content"] = values
-        print(post_kwargs)
 
         response = httpx.post(**post_kwargs)
 
@@ -305,10 +305,14 @@ class NetvisorBackend(models.Model):
         :param params: Requests params
         :return: Parser response dict
         """
-        _logger.debug(_(f"Making a GET request to endpoint {endpoint}"))
+        _logger.debug(
+            self.env._(
+                "Making a GET request to endpoint %(endpoint)s", endpoint=endpoint
+            )
+        )
 
         if self.environment == "disabled":
-            _logger.warning(_("Integration disabled. Not making the request"))
+            _logger.warning(self.env._("Integration disabled. Not making the request"))
             return {"error": "Integration is disabled"}
 
         if params is None:
@@ -324,10 +328,12 @@ class NetvisorBackend(models.Model):
             )
         except httpx.TimeoutException as e:
             raise RetryableJobError(
-                _("Netvisor API request timed out: %s", str(e))
+                self.env._("Netvisor API request timed out: %(error)s", error=str(e))
             ) from e
         except Exception as e:
-            raise ValidationError(_("Netvisor API request failed: %s", str(e))) from e
+            raise ValidationError(
+                self.env._("Netvisor API request failed: %(error)s", error=str(e))
+            ) from e
 
         res = self._parse_response(response)
 
@@ -364,7 +370,7 @@ class NetvisorBackend(models.Model):
     def _get_authentication_headers(self, url):
         if not self.company_id.company_registry:
             raise ValidationError(
-                _("Company registry is missing. Please provide and try again")
+                self.env._("Company registry is missing. Please provide and try again")
             )
 
         timestamp = datetime.now()
@@ -430,14 +436,14 @@ class NetvisorBackend(models.Model):
             html_title = html_head.get("title", "")
             if html_title == "403 Forbidden":
                 raise ValidationError(
-                    _(
+                    self.env._(
                         "You are not authorized to access this resource (403). \n"
                         "Please check your Netvisor integration permissions."
                     )
                 )
             elif html_title == "502 Bad Gateway":
                 raise ValidationError(
-                    _(
+                    self.env._(
                         "Netvisor API is currently unavailable (502). \n"
                         "Please try again later."
                     )
@@ -446,7 +452,7 @@ class NetvisorBackend(models.Model):
         status_code = response.status_code
 
         if status_code == 404:
-            raise ValidationError(_("This endpoint doesn't seem to exist."))
+            raise ValidationError(self.env._("This endpoint doesn't seem to exist."))
 
         try:
             response_status = root.get("ResponseStatus") or {}
@@ -530,7 +536,9 @@ class NetvisorBackend(models.Model):
             res = {}
         else:
             _logger.error(root)
-            raise ValidationError(_("Netvisor API response could not be parsed!"))
+            raise ValidationError(
+                self.env._("Netvisor API response could not be parsed!")
+            )
 
         if res is None:
             # Return iterable response
@@ -552,8 +560,8 @@ class NetvisorBackend(models.Model):
         endpoint = "productlist.nv"
         self._api_request_get(endpoint)
 
-        title = _("Authentication successful!")
-        message = _("Everything seems properly set up.")
+        title = self.env._("Authentication successful!")
+        message = self.env._("Everything seems properly set up.")
         return {
             "type": "ir.actions.client",
             "tag": "display_notification",
@@ -573,10 +581,10 @@ class NetvisorBackend(models.Model):
         )
 
         return {
-            "name": _("Netvisor Schedulers"),
+            "name": self.env._("Netvisor Schedulers"),
             "type": "ir.actions.act_window",
             "res_model": "ir.cron",
-            "view_mode": "tree,form",
+            "view_mode": "list,form",
             "domain": [("id", "in", cron_jobs.ids)],
         }
 
@@ -585,7 +593,7 @@ class NetvisorBackend(models.Model):
         Import customers from Netvisor
         :return:
         """
-        _logger.debug(_("Importing customers from Netvisor"))
+        _logger.debug(self.env._("Importing customers from Netvisor"))
         netvisor_model = self.env["netvisor.partner"]
 
         for record in self:
@@ -593,7 +601,10 @@ class NetvisorBackend(models.Model):
                 company_id=record.company_id.id
             )
 
-            job_desc = _(f"Netvisor: import customers for {record.company_id.name}")
+            job_desc = self.env._(
+                "Netvisor: import customers for %(company)s",
+                company=record.company_id.name,
+            )
 
             netvisor_model.with_delay(description=job_desc).netvisor_import_customers(
                 record.company_id
@@ -604,7 +615,7 @@ class NetvisorBackend(models.Model):
         Import suppliers from Netvisor
         :return:
         """
-        _logger.debug(_("Importing suppliers from Netvisor"))
+        _logger.debug(self.env._("Importing suppliers from Netvisor"))
 
         netvisor_model = self.env["netvisor.partner"]
 
@@ -613,7 +624,10 @@ class NetvisorBackend(models.Model):
                 company_id=record.company_id.id
             )
 
-            job_desc = _(f"Netvisor: import suppliers for {record.company_id.name}")
+            job_desc = self.env._(
+                "Netvisor: import suppliers for %(company)s",
+                company=record.company_id.name,
+            )
 
             netvisor_model.with_delay(description=job_desc).netvisor_import_suppliers(
                 record.company_id
@@ -624,7 +638,7 @@ class NetvisorBackend(models.Model):
         Import products from Netvisor
         :return:
         """
-        _logger.debug(_("Importing products from Netvisor"))
+        _logger.debug(self.env._("Importing products from Netvisor"))
         netvisor_model = self.env["netvisor.product"]
 
         for record in self:
@@ -632,7 +646,10 @@ class NetvisorBackend(models.Model):
                 company_id=record.company_id.id
             )
 
-            job_desc = _(f"Netvisor: import products for {record.company_id.name}")
+            job_desc = self.env._(
+                "Netvisor: import products for %(company)s",
+                company=record.company_id.name,
+            )
 
             netvisor_model.with_delay(description=job_desc).netvisor_import_products(
                 record.company_id
@@ -643,7 +660,7 @@ class NetvisorBackend(models.Model):
         Export or update all products to Netvisor
         :return:
         """
-        _logger.debug(_("Exporting products to Netvisor"))
+        _logger.debug(self.env._("Exporting products to Netvisor"))
         netvisor_model = self.env["netvisor.product"]
 
         for record in self:
@@ -651,7 +668,10 @@ class NetvisorBackend(models.Model):
                 company_id=record.company_id.id
             )
 
-            job_desc = _(f"Netvisor: export products for {record.company_id.name}")
+            job_desc = self.env._(
+                "Netvisor: export products for %(company)s",
+                company=record.company_id.name,
+            )
 
             netvisor_model.with_delay(description=job_desc).netvisor_export_products()
 
@@ -660,7 +680,7 @@ class NetvisorBackend(models.Model):
         Import purchase invoices from Netvisor
         :return:
         """
-        _logger.debug(_("Importing purchase invoices from Netvisor"))
+        _logger.debug(self.env._("Importing purchase invoices from Netvisor"))
         netvisor_model = self.env["netvisor.invoice"]
 
         for record in self:
@@ -668,8 +688,9 @@ class NetvisorBackend(models.Model):
                 company_id=record.company_id.id
             )
 
-            job_desc = _(
-                f"Netvisor: import purchase invoices for {record.company_id.name}"
+            job_desc = self.env._(
+                "Netvisor: import purchase invoices for %(company)s",
+                company=record.company_id.name,
             )
 
             netvisor_model.with_delay(
@@ -684,7 +705,7 @@ class NetvisorBackend(models.Model):
         Update status for all invoices
         """
 
-        _logger.info(_("Updating invoice status from Netvisor"))
+        _logger.info(self.env._("Updating invoice status from Netvisor"))
         netvisor_model = self.env["netvisor.invoice"]
 
         bindings = netvisor_model.search(
@@ -693,10 +714,16 @@ class NetvisorBackend(models.Model):
                 ("netvisor_status", "not in", ["paid", "rejected"]),
             ]
         )
-        _logger.debug(_(f"Updating status for invoices: {bindings.ids}"))
+        _logger.debug(
+            self.env._(
+                "Updating status for invoices: %(invoices)s", invoices=str(bindings.ids)
+            )
+        )
 
         for binding in bindings:
-            job_desc = _(f"Netvisor: import status for invoice {binding.name}")
+            job_desc = self.env._(
+                "Netvisor: import status for invoice %(invoice)s", invoice=binding.name
+            )
             existing_job = self._get_existing_job(job_desc)
 
             if not existing_job:
@@ -716,7 +743,7 @@ class NetvisorBackend(models.Model):
 
         netvisor_model = self.env["netvisor.payment"]
 
-        job_desc = _("Netvisor: import payments")
+        job_desc = self.env._("Netvisor: import payments")
         existing_job = self._get_existing_job(job_desc)
 
         if not existing_job:
@@ -733,11 +760,14 @@ class NetvisorBackend(models.Model):
         Import dimensions from Netvisor
         :return:
         """
-        _logger.debug(_("Importing dimensions from Netvisor"))
+        _logger.debug(self.env._("Importing dimensions from Netvisor"))
         netvisor_model = self.env["netvisor.dimension"]
 
         for record in self:
-            job_desc = _(f"Netvisor: import dimensions for {record.company_id.name}")
+            job_desc = self.env._(
+                "Netvisor: import dimensions for %(company)s",
+                company=record.company_id.name,
+            )
             existing_job = self._get_existing_job(job_desc)
             if not existing_job:
                 # Only create a new job if there isn't already one waiting

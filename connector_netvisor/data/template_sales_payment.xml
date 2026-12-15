@@ -20,7 +20,7 @@
                     t-set="identifier"
                     t-value="record.payment_transaction_id.payment_reference"
                 />
-                <t t-else="" t-set="identifier" t-value="record.ref" />
+                <t t-else="" t-set="identifier" t-value="record.memo" />
 
                 <targetidentifier
                     t-esc="identifier"

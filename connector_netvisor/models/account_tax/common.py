@@ -94,7 +94,9 @@ class AccountTax(models.Model):
         Set Netvisor tax codes for taxes in Odoo
         :return:
         """
-        for tax in self.env["account.tax"].sudo().search([]):
+        taxes = self.env["account.tax"].sudo().search([("netvisor_code", "=", "-")])
+
+        for tax in taxes:
             xml_id = tax.get_external_id()[tax.id]
 
             # Extract the template id from xml id

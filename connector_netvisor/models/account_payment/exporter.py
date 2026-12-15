@@ -2,7 +2,6 @@ import logging
 
 from psycopg2 import IntegrityError
 
-from odoo import _
 from odoo.exceptions import UserError
 
 from odoo.addons.component.core import Component
@@ -30,7 +29,9 @@ class NetvisorPaymentExportMapper(Component):
             record = record.with_company(record.company_id.id)
         binding_model = self.env["netvisor.payment"]
 
-        msg_existing = _("Tried to export a payment that is already sent to Netvisor")
+        msg_existing = self.env._(
+            "Tried to export a payment that is already sent to Netvisor"
+        )
         # Check if payment is already exported
         binding = binding_model.search(
             [("odoo_id", "=", record.id), ("backend_id", "=", backend.id)]
@@ -78,15 +79,26 @@ class NetvisorPaymentExportMapper(Component):
 
         _logger.debug(xml_string)
 
-        if not record.reconciled_invoice_ids and not record.payment_transaction_id:
+        # A draft or a cancelled payment is still linked to its invoices
+        is_reconciled = record.reconciled_invoice_ids and record.state in (
+            "in_process",
+            "paid",
+        )
+        if not is_reconciled and not record.payment_transaction_id:
             raise RetryableJobError(
-                _("Payment has no reconciled invoice or payment transaction yet")
+                self.env._(
+                    "Payment has no reconciled invoice or payment transaction yet"
+                )
             )
 
         if False in record.reconciled_invoice_ids.mapped("netvisor_status"):
-            raise RetryableJobError(_("Reconciled invoice is not yet sent to Netvisor"))
+            raise RetryableJobError(
+                self.env._("Reconciled invoice is not yet sent to Netvisor")
+            )
 
-        msg = _("Payment %s sent to Netvisor", record._get_html_link())
+        msg = self.env._(
+            "Payment %(payment)s sent to Netvisor", payment=record._get_html_link()
+        )
         for invoice in record.reconciled_invoice_ids:
             if invoice.netvisor_delayed_send:
                 invoice.netvisor_delayed_send = False
@@ -121,10 +133,12 @@ class NetvisorPaymentExportMapper(Component):
                 # Binding already exists
                 pass
 
-            msg = _(f"Created payment '{record.display_name}'")
+            msg = self.env._(
+                "Created payment '%(payment)s'", payment=record.display_name
+            )
         else:
             raise UserError(
-                _(
+                self.env._(
                     "Something went wrong when exporting payment. "
                     "Please see log for more details"
                 )

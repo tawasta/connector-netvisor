@@ -2,7 +2,6 @@ import logging
 
 from psycopg2 import IntegrityError
 
-from odoo import _
 from odoo.exceptions import UserError
 
 from odoo.addons.component.core import Component
@@ -26,15 +25,15 @@ class NetvisorPartnerExportMapper(Component):
         """
 
         if not record.netvisor_export:
-            return _("Exporting to Netvisor is disabled for this partner.")
+            return self.env._("Exporting to Netvisor is disabled for this partner.")
 
         if len(self.env["res.partner"].search([("ref", "=", record.ref)])) > 1:
             raise UserError(
-                _(
+                self.env._(
                     "Multiple partners found with the same reference "
-                    "'%s'. Cannot determine the correct "
+                    "'%(reference)s'. Cannot determine the correct "
                     "Netvisor customer to update.",
-                    record.ref,
+                    reference=record.ref,
                 )
             )
 
@@ -79,7 +78,9 @@ class NetvisorPartnerExportMapper(Component):
             # Update existing record in Netvisor
             endpoint = f"customer.nv?method=edit&id={binding.external_id}"
             backend._api_request_post(endpoint, xml_string)
-            msg = _(f"Updated partner '{record.display_name}'")
+            msg = self.env._(
+                "Updated partner '%(partner)s'", partner=record.display_name
+            )
         else:
             # Create a new record to Netvisor
             res = backend._api_request_post("customer.nv?method=add", xml_string)
@@ -97,10 +98,12 @@ class NetvisorPartnerExportMapper(Component):
                     # Binding already exists
                     pass
 
-                msg = _(f"Created partner '{record.display_name}'")
+                msg = self.env._(
+                    "Created partner '%(partner)s'", partner=record.display_name
+                )
             else:
                 raise UserError(
-                    _(
+                    self.env._(
                         "Something went wrong when exporting customer. "
                         "Please see log for more details"
                     )

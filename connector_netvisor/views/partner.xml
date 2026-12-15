@@ -47,11 +47,11 @@
 
                     <label for="netvisor_bind_ids" />
                     <field name="netvisor_bind_ids" nolabel="1">
-                        <tree create="false" delete="false">
+                        <list create="false" delete="false">
                             <field name="backend_id" readonly="1" />
                             <field name="odoo_id" readonly="1" />
                             <field name="external_id" readonly="1" />
-                        </tree>
+                        </list>
                     </field>
                 </page>
 

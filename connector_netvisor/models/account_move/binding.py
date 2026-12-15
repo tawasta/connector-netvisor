@@ -1,7 +1,7 @@
 import datetime
 import logging
 
-from odoo import _, fields, models
+from odoo import fields, models
 
 _logger = logging.getLogger(__name__)
 
@@ -21,13 +21,10 @@ class NetvisorInvoice(models.Model):
         ondelete="cascade",
     )
 
-    _sql_constraints = [
-        (
-            "odoo_uniq",
-            "unique(backend_id, odoo_id)",
-            "A Netvisor binding for this record already exists.",
-        ),
-    ]
+    _odoo_uniq = models.Constraint(
+        "unique(backend_id, odoo_id)",
+        "A Netvisor binding for this record already exists.",
+    )
 
     def netvisor_export_invoice(self, record):
         """
@@ -38,7 +35,13 @@ class NetvisorInvoice(models.Model):
 
         with backend.work_on(self._name) as work:
             exporter = work.component(usage="export.mapper")
-            return exporter.export_invoice(backend, record)
+            res = exporter.export_invoice(backend, record)
+
+        if record.netvisor_being_sent:
+            # Mute the "invoice is being sent"-message
+            record.netvisor_being_sent = False
+
+        return res
 
     def netvisor_import_purchase_invoices(self, company=False):
         """
@@ -61,10 +64,9 @@ class NetvisorInvoice(models.Model):
             self = self.with_context(company_id=backend.company_id.id)
 
         for record in records:
-            job_desc = _(
-                "Netvisor: import purchase invoice '{}'".format(
-                    record.get("NetvisorKey") or record.get("Name")
-                )
+            job_desc = self.env._(
+                "Netvisor: import purchase invoice '%(invoice)s'",
+                invoice=record.get("NetvisorKey") or record.get("Name"),
             )
             self.with_delay(description=job_desc).netvisor_import_purchase_invoice(
                 record.get("NetvisorKey"), backend.company_id
@@ -157,17 +159,19 @@ class NetvisorInvoice(models.Model):
 
                 if invoice_status == "paid":
                     # Paid invoice
-                    msg = _("Set invoice as paid (status from Netvisor)")
+                    msg = self.env._("Set invoice as paid (status from Netvisor)")
 
                     payment_values["amount"] = record.amount_residual
                     payment_values["payment_difference_handling"] = "open"
                 else:
                     # Credit loss
-                    msg = _("Set invoice as credit loss (status from Netvisor)")
+                    msg = self.env._(
+                        "Set invoice as credit loss (status from Netvisor)"
+                    )
 
                     payment_values["amount"] = 0
                     payment_values["payment_difference_handling"] = "reconcile"
-                    payment_values["writeoff_label"] = _("Credit loss")
+                    payment_values["writeoff_label"] = self.env._("Credit loss")
                     if record.netvisor_bind_ids:
                         payment_values["writeoff_account_id"] = (
                             record.netvisor_bind_ids[
@@ -175,8 +179,15 @@ class NetvisorInvoice(models.Model):
                             ].backend_id.customer_invoice_writeoff_account_id.id
                         )
 
-                _logger.debug(_(f"Payment values: {payment_values}"))
-                _logger.debug(_(f"Invoices to pay: {record.odoo_id.ids}"))
+                _logger.debug(
+                    self.env._("Payment values: %(values)s", values=str(payment_values))
+                )
+                _logger.debug(
+                    self.env._(
+                        "Invoices to pay: %(invoices)s",
+                        invoices=str(record.odoo_id.ids),
+                    )
+                )
 
                 self.env["account.payment.register"].with_context(
                     active_model="account.move", active_ids=record.odoo_id.ids
@@ -185,6 +196,10 @@ class NetvisorInvoice(models.Model):
                 record.odoo_id.message_post(body=msg)
 
             _logger.info(
-                _("Updating %s Netvisor status to %s", record.name, invoice_status)
+                self.env._(
+                    "Updating %(invoice)s Netvisor status to %(status)s",
+                    invoice=record.name,
+                    status=invoice_status,
+                )
             )
             record.netvisor_status = invoice_status

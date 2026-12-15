@@ -21,9 +21,9 @@
 {
     "name": "Netvisor connector",
     "summary": "Integration between Odoo and Netvisor",
-    "version": "17.0.1.8.9",
+    "version": "19.0.1.0.0",
     "category": "Invoicing & Payments",
-    "website": "https://github.com/tawasta/connector-netvisor/",
+    "website": "https://github.com/tawasta/connector-netvisor",
     "author": "Futural",
     "license": "AGPL-3",
     "application": True,

@@ -270,9 +270,7 @@ class NetvisorInvoiceExportMapper(Component):
 
         values = {}
         for binding in record.netvisor_bind_ids:
-            endpoint = "updatesalesinvoicestatus.nv?netvisorkey={}&status={}".format(
-                binding.external_id, netvisor_status
-            )
+            endpoint = f"updatesalesinvoicestatus.nv?netvisorkey={binding.external_id}&status={netvisor_status}"
             binding.backend_id._api_request_post(endpoint, values)
 
         record.netvisor_status = netvisor_status

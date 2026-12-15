@@ -191,8 +191,7 @@ class NetvisorBackend(models.Model):
     # Customer settings
     customer_import_create = fields.Boolean(
         string="Create new customers on import",
-        help="When importing customer that doesn't exist in Odoo, "
-        "create a new partner",
+        help="When importing customer that doesn't exist in Odoo, create a new partner",
         default=True,
     )
     customer_import_update = fields.Boolean(
@@ -210,8 +209,7 @@ class NetvisorBackend(models.Model):
     )
     supplier_import_create = fields.Boolean(
         string="Create new suppliers on import",
-        help="When importing supplier that doesn't exist in Odoo, "
-        "create a new partner",
+        help="When importing supplier that doesn't exist in Odoo, create a new partner",
         default=True,
     )
     supplier_import_update = fields.Boolean(
@@ -727,7 +725,7 @@ class NetvisorBackend(models.Model):
             )
         else:
             _logger.warning(
-                "Payment import job already queued. " "Skipping new job creation."
+                "Payment import job already queued. Skipping new job creation."
             )
 
     def action_import_dimensions(self):
@@ -748,7 +746,7 @@ class NetvisorBackend(models.Model):
                 ).netvisor_import_dimensions()
             else:
                 _logger.warning(
-                    "Dimension import job already queued. " "Skipping new job creation."
+                    "Dimension import job already queued. Skipping new job creation."
                 )
 
     # endregion

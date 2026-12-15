@@ -111,9 +111,8 @@ class NetvisorPartnerImportMapper(Component):
         if existing_record and len(existing_record) > 1:
             raise ValidationError(
                 _(
-                    "Found multiple matching records: " "{} with values {}".format(
-                        existing_record.ids, values
-                    )
+                    "Found multiple matching records: "
+                    f"{existing_record.ids} with values {values}"
                 )
             )
 
@@ -139,9 +138,7 @@ class NetvisorPartnerImportMapper(Component):
                 # Binding already exists
                 pass
             return _(
-                "Updated values for partner '{}' with ID {}".format(
-                    existing_record.display_name, existing_record.id
-                )
+                f"Updated values for partner '{existing_record.display_name}' with ID {existing_record.id}"
             )
         elif import_create:
             # No partner found. Create a new partner and binding
@@ -155,9 +152,7 @@ class NetvisorPartnerImportMapper(Component):
             netvisor_model.create(binding_values)
 
             return _(
-                "Created a new partner '{}' with ID {}".format(
-                    existing_record.display_name, existing_record.id
-                )
+                f"Created a new partner '{existing_record.display_name}' with ID {existing_record.id}"
             )
         else:
             return _("Did not create or update partner due to importer settings")

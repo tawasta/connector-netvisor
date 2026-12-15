@@ -169,11 +169,11 @@ class NetvisorInvoice(models.Model):
                     payment_values["payment_difference_handling"] = "reconcile"
                     payment_values["writeoff_label"] = _("Credit loss")
                     if record.netvisor_bind_ids:
-                        payment_values[
-                            "writeoff_account_id"
-                        ] = record.netvisor_bind_ids[
-                            0
-                        ].backend_id.customer_invoice_writeoff_account_id.id
+                        payment_values["writeoff_account_id"] = (
+                            record.netvisor_bind_ids[
+                                0
+                            ].backend_id.customer_invoice_writeoff_account_id.id
+                        )
 
                 _logger.debug(_(f"Payment values: {payment_values}"))
                 _logger.debug(_(f"Invoices to pay: {record.odoo_id.ids}"))

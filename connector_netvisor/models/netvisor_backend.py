@@ -722,7 +722,8 @@ class NetvisorBackend(models.Model):
 
         for binding in bindings:
             job_desc = self.env._(
-                "Netvisor: import status for invoice %(invoice)s", invoice=binding.name
+                "Netvisor: import invoice status for invoice '%(invoice)s'",
+                invoice=binding.name,
             )
             existing_job = self._get_existing_job(job_desc)
 

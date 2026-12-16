@@ -101,18 +101,20 @@ class NetvisorPaymentExportMapper(Component):
         )
         for invoice in record.reconciled_invoice_ids:
             if invoice.netvisor_delayed_send:
+                # TODO: Why is this disabled?
+                _logger.info(
+                    "Disabling delayed send for invoice %s", invoice.display_name
+                )
                 invoice.netvisor_delayed_send = False
 
             if invoice.netvisor_status != "open":
                 # Set invoice Netvisor status to "open"
                 # to allow allocating a payment in Netvisor
-                tmp_status = invoice.netvisor_status
-                invoice.netvisor_status = "open"
-                invoice.action_netvisor_export_status()
-
-                # Set invoice Netvisor status back to original status
-                # (usually "paid" here)
-                invoice.netvisor_status = tmp_status
+                _logger.info(
+                    "Setting invoice %s Netvisor status to 'open' temporarily",
+                    invoice.display_name,
+                )
+                invoice.action_netvisor_export_status(netvisor_status="open")
 
             invoice.message_post(body=msg)
 

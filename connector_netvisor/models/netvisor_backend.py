@@ -291,7 +291,6 @@ class NetvisorBackend(models.Model):
             post_kwargs["data"] = values
         else:
             post_kwargs["content"] = values
-        print(post_kwargs)
 
         response = httpx.post(**post_kwargs)
 

@@ -249,16 +249,28 @@ class NetvisorInvoiceExportMapper(Component):
                 )
                 raise ValidationError(err)
 
-    def export_status_to_netvisor(self, record):
-        """Export invoice status to Netvisor"""
-        netvisor_status = record.netvisor_status
+    def export_status_to_netvisor(self, record, netvisor_status=None):
+        """
+        Export invoice status to Netvisor
+        :param record: Invoice record
+        :param netvisor_status: Optional Netvisor forced status to export
+        """
+        # TODO: This is very messy, implement more sane logic
 
-        if record.payment_state in ["paid", "reversed"]:
+        forced_status = False
+        if netvisor_status is not None:
+            forced_status = netvisor_status
+
+        if not forced_status:
+            netvisor_status = record.netvisor_status
+
+        if record.payment_state in ["paid", "reversed"] and not forced_status:
             netvisor_status = "paid"
         elif (
             netvisor_status == "unsent"
             and record.is_move_sent
             and record.payment_state != "paid"
+            and not forced_status
         ):
             netvisor_status = "open"
 

@@ -96,15 +96,20 @@ class NetvisorInvoice(models.Model):
             importer = work.component(usage="import.mapper")
             return importer.import_status_from_netvisor(record)
 
-    def netvisor_export_status(self, record):
+    def netvisor_export_status(self, record, netvisor_status=None):
         """
         Update status to Netvisor
+        :param record: Invoice record
+        :param netvisor_status: Optional Netvisor forced status to export
+        :return: Message indicating the result of the export
         """
         backend = self.get_netvisor_backend(record.company_id)
 
         with backend.work_on(self._name) as work:
             exporter = work.component(usage="export.mapper")
-            return exporter.export_status_to_netvisor(record)
+            return exporter.export_status_to_netvisor(
+                record, netvisor_status=netvisor_status
+            )
 
     def netvisor_match_credit_note(self):
         """

@@ -236,21 +236,21 @@ class AccountMove(models.Model):
                     record
                 )
 
-    def action_netvisor_export_status(self):
+    def action_netvisor_export_status(self, netvisor_status=None):
         """
         Update status to Netvisor
         """
         netvisor_model = self.env["netvisor.invoice"]
 
         if len(self) == 1 and not self.netvisor_delayed_send:
-            netvisor_model.netvisor_export_status(self)
+            netvisor_model.netvisor_export_status(self, netvisor_status=netvisor_status)
         else:
             for record in self:
                 job_desc = _(
                     f"Netvisor: export invoice status for '{record.display_name}'"
                 )
                 netvisor_model.with_delay(description=job_desc).netvisor_export_status(
-                    record
+                    record, netvisor_status=netvisor_status
                 )
 
     def action_netvisor_unlink(self):

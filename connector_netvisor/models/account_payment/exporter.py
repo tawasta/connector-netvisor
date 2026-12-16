@@ -3,7 +3,7 @@ import logging
 from psycopg2 import IntegrityError
 
 from odoo import _
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import UserError
 
 from odoo.addons.component.core import Component
 from odoo.addons.queue_job.exception import RetryableJobError
@@ -94,13 +94,11 @@ class NetvisorPaymentExportMapper(Component):
             if invoice.netvisor_status != "open":
                 # Set invoice Netvisor status to "open"
                 # to allow allocating a payment in Netvisor
-                tmp_status = invoice.netvisor_status
-                invoice.netvisor_status = "open"
-                invoice.action_netvisor_export_status()
-
-                # Set invoice Netvisor status back to original status
-                # (usually "paid" here)
-                invoice.netvisor_status = tmp_status
+                _logger.info(
+                    "Setting invoice %s Netvisor status to 'open' temporarily",
+                    invoice.display_name,
+                )
+                invoice.action_netvisor_export_status(netvisor_status="open")
 
             invoice.message_post(body=msg)
 

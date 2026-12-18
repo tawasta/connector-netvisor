@@ -75,13 +75,13 @@ class AccountMove(models.Model):
 
     @api.depends("posted_before", "state", "journal_id", "date")
     def _compute_name(self):
-        for record in self:
-            if record.is_sale_document and record.amount_total_signed == 0:
-                # Don't set invoice numbers for zero sum invoices.
-                # They can't be sent to Netvisor and this would mess up the sequencing
-                record.name = "/"
-            else:
-                super(AccountMove, record)._compute_name()
+        # Zero-sum invoices can't be sent to Netvisor:
+        # numbering them would leave gaps in the Netvisor sequence
+        zero_sum_sales = self.filtered(
+            lambda m: m.is_sale_document() and m.currency_id.is_zero(m.amount_total)
+        )
+        zero_sum_sales.name = "/"
+        return super(AccountMove, self - zero_sum_sales)._compute_name()
 
     @api.depends("netvisor_being_sent")
     def _compute_is_being_sent(self):

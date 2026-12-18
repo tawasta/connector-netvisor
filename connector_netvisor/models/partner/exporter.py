@@ -94,8 +94,11 @@ class NetvisorPartnerExportMapper(Component):
                             "odoo_id": record.id,
                         }
                     )
-                except IntegrityError:
+                except IntegrityError as e:
                     # Binding already exists
+                    _logger.warning(
+                        "IntegrityError occurred while creating binding: %s", e
+                    )
                     pass
 
                 msg = self.env._(

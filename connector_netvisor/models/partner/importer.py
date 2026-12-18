@@ -137,8 +137,9 @@ class NetvisorPartnerImportMapper(Component):
                     values["supplier_rank"] = 1
 
                 existing_record.with_context(skip_export=True).write(values)
-            except IntegrityError:
+            except IntegrityError as e:
                 # Binding already exists
+                _logger.warning("IntegrityError occurred while updating partner: %s", e)
                 pass
             return self.env._(
                 "Updated values for partner '%(partner)s' with ID %(partner_id)s",

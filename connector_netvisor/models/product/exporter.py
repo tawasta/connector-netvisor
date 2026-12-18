@@ -1,8 +1,12 @@
+import logging
+
 from psycopg2 import IntegrityError
 
 from odoo.exceptions import UserError
 
 from odoo.addons.component.core import Component
+
+_logger = logging.getLogger(__name__)
 
 
 class NetvisorProductExportMapper(Component):
@@ -56,8 +60,11 @@ class NetvisorProductExportMapper(Component):
                             "odoo_id": record.id,
                         }
                     )
-                except IntegrityError:
+                except IntegrityError as e:
                     # Binding already exists
+                    _logger.warning(
+                        "IntegrityError occurred while creating binding: %s", e
+                    )
                     pass
 
                 msg = self.env._(

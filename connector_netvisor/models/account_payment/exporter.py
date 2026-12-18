@@ -55,8 +55,9 @@ class NetvisorPaymentExportMapper(Component):
                         "odoo_id": record.id,
                     }
                 )
-            except IntegrityError:
+            except IntegrityError as e:
                 # Binding already exists
+                _logger.warning("IntegrityError occurred while creating binding: %s", e)
                 pass
 
             record.message_post(
@@ -131,8 +132,9 @@ class NetvisorPaymentExportMapper(Component):
                 )
                 record.mark_as_sent()
                 record.message_post(body=msg)
-            except IntegrityError:
+            except IntegrityError as e:
                 # Binding already exists
+                _logger.warning("IntegrityError occurred while creating binding: %s", e)
                 pass
 
             msg = self.env._(

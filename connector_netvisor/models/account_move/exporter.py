@@ -174,14 +174,14 @@ class NetvisorInvoiceExportMapper(Component):
             # to Netvisor, but don't receive a reply
             # (due to a timeout or something like that)
             record.netvisor_sent = fields.Datetime.now()
-            self.env.cr.commit()
+            self.env.cr.commit()  # pylint: disable=invalid-commit
 
             try:
                 res = backend._api_request_post(endpoint, xml_string)
             except ValidationError:
                 # Reset the sent state on actual error
                 record.netvisor_sent = False
-                self.env.cr.commit()
+                self.env.cr.commit()  # pylint: disable=invalid-commit
                 raise
 
             if res:

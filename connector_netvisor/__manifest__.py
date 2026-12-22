@@ -54,6 +54,7 @@
         "data/job_function.xml",
         "data/template_customer.xml",
         "data/template_match_credit_note.xml",
+        "data/template_match_payment.xml",
         "data/template_payment.xml",
         "data/template_product.xml",
         "data/template_purchase_invoice.xml",

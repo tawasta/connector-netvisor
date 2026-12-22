@@ -134,6 +134,18 @@
                                 string="Export status"
                             />
 
+                            <p class="opacity-50 oe_inline" colspan="3">
+                                Match existing payments in Netvisor to this invoice
+                            </p>
+                            <button
+                                name="action_netvisor_match_payment"
+                                type="object"
+                                class="oe_highlight"
+                                invisible="reconciled_payment_ids == False"
+                                help="Match existing payments in Netvisor to this invoice"
+                                string="Match payments"
+                            />
+
                             <p
                                 class="opacity-50 oe_inline"
                                 colspan="3"

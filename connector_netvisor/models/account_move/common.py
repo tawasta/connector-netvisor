@@ -283,6 +283,14 @@ class AccountMove(models.Model):
                 record.message_post(body=msg)
                 binding.sudo().unlink()
 
+    def action_netvisor_match_payment(self):
+        """
+        Match Netvisor payment with the invoice
+        """
+        for record in self:
+            for binding in record.netvisor_bind_ids:
+                binding.netvisor_match_payment()
+
     def action_reset_netvisor_sent(self):
         """
         Reset "netvisor_sent"-state, to allow resending

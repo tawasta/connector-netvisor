@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <!--
+        Netvisor match credit payment XML document
+    -->
+    <template id="netvisor_matchpayment">
+        <root>
+            <matchpayment>
+                <handlingtype>normal</handlingtype>
+                <paymentnetvisorkey t-esc="payment.external_id" />
+                <invoicenetvisorkey t-esc="invoice.external_id" />
+            </matchpayment>
+        </root>
+    </template>
+</odoo>

@@ -113,6 +113,14 @@ class NetvisorInvoice(models.Model):
                 record, netvisor_status=netvisor_status
             )
 
+    def netvisor_match_payment(self):
+        """
+        Match payment for the invoice in Netvisor
+        """
+        with self.backend_id.work_on(self._name) as work:
+            exporter = work.component(usage="export.mapper")
+            return exporter.match_payment(self)
+
     def netvisor_match_credit_note(self):
         """
         Match credit note in Netvisor

@@ -311,6 +311,37 @@ class NetvisorInvoiceExportMapper(Component):
         record.message_post(body=msg)
         return msg
 
+    def match_payment(self, record):
+        """
+        Match a payment in Netvisor to this invoice
+        """
+        res = None
+
+        backend = record.backend_id
+        endpoint = "matchpayment.nv"
+
+        qweb = self.env["ir.qweb"].with_context(
+            inherit_branding=False,
+            inherit_branding_auto=False,
+        )
+
+        for payment in record.odoo_id.reconciled_payment_ids:
+            if not payment.netvisor_bind_ids:
+                continue
+            payment_binding = payment.netvisor_bind_ids[0]
+
+            xml_string = qweb._render(
+                "connector_netvisor.netvisor_matchpayment",
+                {
+                    "payment": payment_binding,
+                    "invoice": record,
+                },
+            )
+
+            res = backend._api_request_post(endpoint, xml_string)
+
+        return res
+
     def match_credit_note(self, binding):
         """Match credit note"""
         res = None

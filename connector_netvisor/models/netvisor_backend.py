@@ -420,14 +420,17 @@ class NetvisorBackend(models.Model):
     # TODO: Make smarter response handling
     # flake8: noqa: C901
     def _parse_response(self, response):
-        text = xmltodict.parse(response.text)
+        response_text = response.text
+        _logger.debug(response_text)
+        
+        response_dict = xmltodict.parse(response_text)        
         headers = response.headers
-        root = text.get("Root") or {}
-        html = text.get("html") or {}
+        root = response_dict.get("Root") or {}
+        html = response_dict.get("html") or {}
         html_head = html.get("head", {})
 
         if not root:
-            _logger.warning(f"Root element not found: {text}")
+            _logger.warning(f"Root element not found: {response_dict}")
 
         if html:
             # For some error responses, Netvisor returns an HTML response

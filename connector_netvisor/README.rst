@@ -68,6 +68,9 @@ Features
 The invoice description (``account_invoice_description``) is sent to Netvisor
 only when ``connector_netvisor_invoice_description`` is installed.
 
+The overdue interest (``account_invoice_overdue_interest``) is sent to Netvisor
+only when ``connector_netvisor_invoice_overdue_interest`` is installed.
+
 Bug Tracker
 ===========
 

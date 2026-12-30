@@ -2174,12 +2174,6 @@ msgid "Internal Transfer"
 msgstr ""
 
 #. module: connector_netvisor
-#: model:ir.model.fields,field_description:connector_netvisor.field_netvisor_invoice__description
-#: model:ir.model.fields,field_description:connector_netvisor.field_netvisor_payment__description
-msgid "Internal note"
-msgstr ""
-
-#. module: connector_netvisor
 #: model:ir.model.fields,help:connector_netvisor.field_netvisor_product__barcode
 msgid "International Article Number used for product identification."
 msgstr ""
@@ -3211,12 +3205,6 @@ msgid "Normalized Email"
 msgstr ""
 
 #. module: connector_netvisor
-#: model:ir.model.fields,help:connector_netvisor.field_netvisor_invoice__description
-#: model:ir.model.fields,help:connector_netvisor.field_netvisor_payment__description
-msgid "Not shown to partner."
-msgstr ""
-
-#. module: connector_netvisor
 #: model:ir.model.fields,help:connector_netvisor.field_netvisor_payment__payment_token_id
 msgid "Note that only tokens from providers allowing to capture the amount are available."
 msgstr ""
@@ -3406,13 +3394,6 @@ msgstr ""
 #: model:ir.model.fields.selection,name:connector_netvisor.selection__account_move__netvisor_status__overdue
 msgid "Overdue"
 msgstr "Myöhässä"
-
-#. module: connector_netvisor
-#: model:ir.model.fields,field_description:connector_netvisor.field_netvisor_invoice__overdue_interest
-#: model:ir.model.fields,field_description:connector_netvisor.field_netvisor_partner__overdue_interest
-#: model:ir.model.fields,field_description:connector_netvisor.field_netvisor_payment__overdue_interest
-msgid "Overdue interest %"
-msgstr ""
 
 #. module: connector_netvisor
 #: model:ir.model.fields,field_description:connector_netvisor.field_netvisor_backend__customer_invoice_override_total_amount
@@ -5476,11 +5457,6 @@ msgstr ""
 msgid ""
 "Use this field to encode the total amount of the invoice.\n"
 "Odoo will automatically create one invoice line with default values to match it."
-msgstr ""
-
-#. module: connector_netvisor
-#: model:ir.model.fields,help:connector_netvisor.field_netvisor_partner__overdue_interest
-msgid "Use this overdue interest for invoices. Leave at zero to use company default."
 msgstr ""
 
 #. module: connector_netvisor

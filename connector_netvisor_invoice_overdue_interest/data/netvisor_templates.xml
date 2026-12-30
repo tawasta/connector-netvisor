@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <template id="netvisor_customer" inherit_id="connector_netvisor.netvisor_customer">
+        <xpath expr="//paymentinterest" position="attributes">
+            <attribute name="t-esc">partner.overdue_interest or 0</attribute>
+        </xpath>
+    </template>
+
+    <template
+        id="netvisor_salesinvoice"
+        inherit_id="connector_netvisor.netvisor_salesinvoice"
+    >
+        <xpath expr="//overrideRateOfOverdue" position="attributes">
+            <attribute name="t-esc">invoice.overdue_interest or 0</attribute>
+        </xpath>
+    </template>
+
+    <template
+        id="netvisor_purchaseinvoice"
+        inherit_id="connector_netvisor.netvisor_purchaseinvoice"
+    >
+        <xpath expr="//overdueFinePercent" position="attributes">
+            <attribute name="t-esc">invoice.overdue_interest or 0</attribute>
+        </xpath>
+    </template>
+
+</odoo>

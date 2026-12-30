@@ -21,7 +21,7 @@
                     <name
                         t-esc="partner.name or partner.commercial_company_name or ''"
                     />
-                    <nameextension t-esc="partner.name_extension or ''" />
+                    <nameextension />
                     <streetaddress t-esc="partner.street or ''" />
                     <additionaladdressline t-esc="partner.street2 or ''" />
                     <city t-esc="partner.city or ''" />

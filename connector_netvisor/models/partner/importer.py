@@ -182,12 +182,6 @@ class NetvisorPartnerImportMapper(Component):
         return res
 
     @mapping
-    def name_extension(self, record):
-        res = {"name_extension": self._get_partner_base(record).get("NameExtension")}
-
-        return res
-
-    @mapping
     def company_registry(self, record):
         res = {}
         company_registry = self._get_partner_base(record).get("ExternalIdentifier")

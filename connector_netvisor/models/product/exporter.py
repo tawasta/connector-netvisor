@@ -24,7 +24,7 @@ class NetvisorProductExportMapper(Component):
         :return:
         """
         # Read company-dependent values (cost, income account, taxes) for the
-        # backend's company, not for the user's current company
+        # backend's company
         record = record.with_company(backend.company_id)
         binding_model = self.env["netvisor.product"].with_context(active_test=False)
 

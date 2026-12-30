@@ -59,6 +59,34 @@ class TestExportCustomer(NetvisorCommon):
             [{"backend_id": self.backend.id, "external_id": 6}],
         )
 
+    def test_export_customers_of_two_companies_go_to_own_backends(self):
+        other_company = self.env["res.company"].create(
+            {"name": "Other Netvisor Test Company", "company_registry": "1234569-8"}
+        )
+        other_backend = self.backend.copy({"company_id": other_company.id})
+        other_partner = self.env["res.partner"].create(
+            {
+                "name": "Other company customer",
+                "ref": "NVTEST-002",
+                "company_id": other_company.id,
+            }
+        )
+        self.partner.company_id = self.company
+        self.netvisor_responses = {
+            ("GET", "customerlist.nv?keyword=NVTEST-001"): (
+                "customerlist_empty_response.xml"
+            ),
+            ("GET", "customerlist.nv?keyword=NVTEST-002"): (
+                "customerlist_empty_response.xml"
+            ),
+            ("POST", "customer.nv?method=add"): "customer_add_response.xml",
+        }
+
+        (other_partner | self.partner).action_netvisor_export_record()
+
+        self.assertEqual(other_partner.netvisor_bind_ids.backend_id, other_backend)
+        self.assertEqual(self.partner.netvisor_bind_ids.backend_id, self.backend)
+
     def test_export_bound_customer_sends_edit_to_bound_id(self):
         self.env["netvisor.partner"].create(
             {

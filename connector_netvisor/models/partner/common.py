@@ -37,15 +37,12 @@ class Partner(models.Model):
         :return:
         """
         for record in self:
-            netvisor_model = self.env["netvisor.partner"]
-
-            if not company_id and record.company_id:
-                company_id = record.company_id.id
-            elif not company_id:
-                company_id = self.env.user.company_id.id
-
-            if company_id:
-                netvisor_model = netvisor_model.with_context(company_id=company_id)
+            record_company_id = (
+                company_id or record.company_id.id or self.env.user.company_id.id
+            )
+            netvisor_model = self.env["netvisor.partner"].with_context(
+                company_id=record_company_id
+            )
 
             if use_queue:
                 # Queued sending
@@ -55,23 +52,25 @@ class Partner(models.Model):
                 )
                 netvisor_model.with_delay(
                     description=job_desc
-                ).netvisor_export_customer(record, company_id)
+                ).netvisor_export_customer(record, record_company_id)
             else:
                 # Immediate sending
-                netvisor_model.netvisor_export_customer(record, company_id)
+                netvisor_model.netvisor_export_customer(record, record_company_id)
 
     def action_netvisor_import_customer(self, company_id=False):
         for record in self:
             netvisor_model = self.env["netvisor.partner"]
+            record_company_id = company_id or record.company_id.id
 
-            if not company_id and record.company_id:
-                company_id = record.company_id.id
-
-            if company_id:
-                netvisor_model = netvisor_model.with_context(company_id=company_id)
+            if record_company_id:
+                netvisor_model = netvisor_model.with_context(
+                    company_id=record_company_id
+                )
 
             for binding in record.netvisor_bind_ids:
-                netvisor_model.netvisor_import_customer(binding.external_id, company_id)
+                netvisor_model.netvisor_import_customer(
+                    binding.external_id, record_company_id
+                )
 
     def get_combined_street(self):
         """

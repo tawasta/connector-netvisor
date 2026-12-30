@@ -42,7 +42,7 @@
 
                 <currencyCode t-esc="invoice.currency_id.name" />
                 <deliveryTerms t-esc="invoice.narration_plaintext" />
-                <comment t-esc="invoice.description" />
+                <comment />
 
                 <t
                     t-set="invoice_lines"

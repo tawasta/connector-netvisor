@@ -1,5 +1,7 @@
 from odoo import Command
 
+from odoo.addons.queue_job.tests.common import trap_jobs
+
 from .common import NetvisorCommon
 
 
@@ -97,6 +99,27 @@ class TestExportProduct(NetvisorCommon):
 
         self.assertEqual(other_product.netvisor_bind_ids.backend_id, other_backend)
         self.assertEqual(self.product.netvisor_bind_ids.backend_id, self.backend)
+
+    def test_export_all_products_exports_backend_company_and_shared_products(self):
+        other_company = self.env["res.company"].create(
+            {"name": "Other Netvisor Test Company", "company_registry": "1234569-8"}
+        )
+        self.backend.copy({"company_id": other_company.id})
+        other_product = self.env["product.product"].create(
+            {"name": "Other company product", "company_id": other_company.id}
+        )
+        self.netvisor_responses = {
+            ("POST", "product.nv?method=add"): "product_add_response.xml",
+        }
+
+        with trap_jobs() as trap:
+            self.backend.action_export_products()
+            # The first job queues one export job per product
+            trap.perform_enqueued_jobs()
+            trap.perform_enqueued_jobs()
+
+        self.assertEqual(self.product.netvisor_bind_ids.backend_id, self.backend)
+        self.assertFalse(other_product.netvisor_bind_ids)
 
     def test_export_bound_product_sends_edit_to_bound_id(self):
         self.env["netvisor.product"].create(

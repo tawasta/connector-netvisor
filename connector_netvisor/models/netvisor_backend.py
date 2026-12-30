@@ -667,16 +667,14 @@ class NetvisorBackend(models.Model):
         netvisor_model = self.env["netvisor.product"]
 
         for record in self:
-            netvisor_model = netvisor_model.with_context(
-                company_id=record.company_id.id
-            )
-
             job_desc = self.env._(
                 "Netvisor: export products for %(company)s",
                 company=record.company_id.name,
             )
 
-            netvisor_model.with_delay(description=job_desc).netvisor_export_products()
+            netvisor_model.with_delay(description=job_desc).netvisor_export_products(
+                record.company_id
+            )
 
     def action_import_purchase_invoices(self):
         """

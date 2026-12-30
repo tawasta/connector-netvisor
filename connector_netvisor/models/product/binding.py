@@ -42,19 +42,23 @@ class NetvisorProduct(models.Model):
                 record.get("NetvisorKey"), backend.company_id
             )
 
-    def netvisor_export_products(self):
+    def netvisor_export_products(self, company):
         """
-        Export all products to Netvisor
+        Export all products of a company to Netvisor
+        :param company: Company record of the backend
         :return:
         """
-        # All products are exported on purpose
-        records = self.env["product.product"].search([("active", "=", True)])
+        # All the company's own and shared products are exported on purpose
+        Product = self.env["product.product"]
+        records = Product.search(Product._check_company_domain(company))
 
         for record in records:
             job_desc = self.env._(
                 "Netvisor: export product '%(product)s'", product=record.display_name
             )
-            self.with_delay(description=job_desc).netvisor_export_product(record)
+            self.with_delay(description=job_desc).netvisor_export_product(
+                record, company.id
+            )
 
     def netvisor_import_product(self, netvisor_key, company=False):
         """

@@ -3058,6 +3058,13 @@ msgstr "Netvisor: tuo laskun tila kohteelle '%(invoice)s'"
 
 #. module: connector_netvisor
 #. odoo-python
+#: code:addons/connector_netvisor/models/netvisor_backend.py:0
+#, python-format
+msgid "Netvisor: import invoice status for invoice '%(invoice)s'"
+msgstr "Netvisor: tuo laskun '%(invoice)s' tila"
+
+#. module: connector_netvisor
+#. odoo-python
 #: code:addons/connector_netvisor/models/account_payment/binding.py:0
 #, python-format
 msgid "Netvisor: import payment for invoice '%(invoice)s'"

@@ -1,3 +1,5 @@
+from lxml import etree
+
 from .common import NetvisorCommon
 
 
@@ -86,6 +88,28 @@ class TestExportCustomer(NetvisorCommon):
 
         self.assertEqual(other_partner.netvisor_bind_ids.backend_id, other_backend)
         self.assertEqual(self.partner.netvisor_bind_ids.backend_id, self.backend)
+
+    def test_export_from_other_active_company_reads_backend_company_values(self):
+        # The transmit method is company-dependent. "post" in the backend's
+        # company means that no invoicing email is sent to Netvisor.
+        self.partner.customer_invoice_transmit_method_id = self.env.ref(
+            "account_invoice_transmit_method.post"
+        )
+        self.netvisor_responses = {
+            ("GET", "customerlist.nv?keyword=NVTEST-001"): (
+                "customerlist_empty_response.xml"
+            ),
+            ("POST", "customer.nv?method=add"): "customer_add_response.xml",
+        }
+        main_company = self.env.ref("base.main_company")
+        partner = self.partner.with_context(
+            allowed_company_ids=[main_company.id, self.company.id]
+        )
+
+        partner.action_netvisor_export_record(company_id=self.company.id)
+
+        sent_xml = etree.fromstring(self.netvisor_requests[1][2].strip().encode())
+        self.assertEqual(sent_xml.findtext(".//emailinvoicingaddress"), "")
 
     def test_export_bound_customer_sends_edit_to_bound_id(self):
         self.env["netvisor.partner"].create(

@@ -37,9 +37,9 @@ class NetvisorPartnerExportMapper(Component):
                 )
             )
 
-        # Force record company for property fields
-        if record.company_id:
-            record = record.with_company(record.company_id.id)
+        # Read company-dependent values (transmit method) for the backend's
+        # company, not for the user's current company
+        record = record.with_company(backend.company_id)
 
         binding_model = self.env["netvisor.partner"].with_context(active_test=False)
 

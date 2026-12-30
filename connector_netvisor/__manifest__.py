@@ -21,7 +21,7 @@
 {
     "name": "Netvisor connector",
     "summary": "Integration between Odoo and Netvisor",
-    "version": "19.0.1.0.1",
+    "version": "19.0.1.0.2",
     "category": "Invoicing & Payments",
     "website": "https://github.com/tawasta/connector-netvisor",
     "author": "Futural",
@@ -36,7 +36,6 @@
         "account",
         "account_edi",
         "account_invoice_margin",
-        "account_invoice_overdue_interest",
         "account_invoice_transmit_method",
         "analytic",
         "connector",

@@ -34,7 +34,7 @@
                 <accountNumber
                     t-esc="invoice.partner_bank_id.sanitized_acc_number or ''"
                 />
-                <overdueFinePercent t-esc="invoice.overdue_interest or 0" />
+                <overdueFinePercent>0</overdueFinePercent>
                 <bankReferencenumber t-esc="invoice.payment_reference or ''" />
 
                 <ourReference t-esc="invoice.ref" />

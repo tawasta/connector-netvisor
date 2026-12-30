@@ -137,7 +137,7 @@
                     t-esc="backend.print_channel_format"
                 />
                 <!--secondName type="netvisor">123</secondName-->
-                <overrideRateOfOverdue t-esc="invoice.overdue_interest or 0" />
+                <overrideRateOfOverdue>0</overrideRateOfOverdue>
                 <orderNumber
                     t-if="backend.customer_invoice_send_order_reference"
                     t-esc="invoice.invoice_origin or ''"

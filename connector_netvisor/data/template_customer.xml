@@ -82,7 +82,7 @@
                     <!--<defaulttextafterinvoicelines>Default text after invoice lines</defaulttextafterinvoicelines>-->
                     <!--<defaultpaymentterm type="customer">14 days net</defaultpaymentterm>-->
                     <!--<defaultsecondname type="customer">Second name</defaultsecondname>-->
-                    <paymentinterest t-esc="partner.overdue_interest or ''" />
+                    <paymentinterest />
                     <!--<balancelimit>5000</balancelimit>-->
                     <!--<receivablesmanagementautomationrule type="netvisor">1</receivablesmanagementautomationrule>-->
                     <!--<factoringaccount type="netvisor">1</factoringaccount>-->

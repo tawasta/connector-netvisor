@@ -10,7 +10,8 @@ Available addons
 ----------------
 addon | version | maintainers | summary
 --- | --- | --- | ---
-[connector_netvisor](connector_netvisor/) | 19.0.1.0.1 |  | Integration between Odoo and Netvisor
+[connector_netvisor](connector_netvisor/) | 19.0.1.0.2 |  | Integration between Odoo and Netvisor
 [connector_netvisor_invoice_description](connector_netvisor_invoice_description/) | 19.0.1.0.0 |  | Send the invoice description to Netvisor as a comment
+[connector_netvisor_invoice_overdue_interest](connector_netvisor_invoice_overdue_interest/) | 19.0.1.0.0 |  | Send the overdue interest to Netvisor
 
 [//]: # (end addons)

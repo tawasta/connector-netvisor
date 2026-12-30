@@ -10,8 +10,9 @@ Available addons
 ----------------
 addon | version | maintainers | summary
 --- | --- | --- | ---
-[connector_netvisor](connector_netvisor/) | 19.0.1.0.2 |  | Integration between Odoo and Netvisor
+[connector_netvisor](connector_netvisor/) | 19.0.1.0.3 |  | Integration between Odoo and Netvisor
 [connector_netvisor_invoice_description](connector_netvisor_invoice_description/) | 19.0.1.0.0 |  | Send the invoice description to Netvisor as a comment
 [connector_netvisor_invoice_overdue_interest](connector_netvisor_invoice_overdue_interest/) | 19.0.1.0.0 |  | Send the overdue interest to Netvisor
+[connector_netvisor_partner_name_extension](connector_netvisor_partner_name_extension/) | 19.0.1.0.0 |  | Export and import the partner name extension with Netvisor
 
 [//]: # (end addons)

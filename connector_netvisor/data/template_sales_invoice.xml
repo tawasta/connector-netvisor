@@ -86,9 +86,7 @@
                 />
                 <t t-if="not invoice.partner_id.ref">
                     <invoicingCustomerName t-esc="invoice.partner_id.name or ''" />
-                    <invoicingCustomerNameExtension
-                        t-esc="invoice.partner_id.name_extension or ''"
-                    />
+                    <invoicingCustomerNameExtension />
                     <invoicingCustomerAddressLine
                         t-esc="invoice.partner_id.street or ''"
                     />

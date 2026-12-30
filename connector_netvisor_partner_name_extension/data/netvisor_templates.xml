@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <template id="netvisor_customer" inherit_id="connector_netvisor.netvisor_customer">
+        <xpath expr="//nameextension" position="attributes">
+            <attribute name="t-esc">partner.name_extension or ''</attribute>
+        </xpath>
+    </template>
+
+    <template
+        id="netvisor_salesinvoice"
+        inherit_id="connector_netvisor.netvisor_salesinvoice"
+    >
+        <xpath expr="//invoicingCustomerNameExtension" position="attributes">
+            <attribute name="t-esc">invoice.partner_id.name_extension or ''</attribute>
+        </xpath>
+    </template>
+
+</odoo>

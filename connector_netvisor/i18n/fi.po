@@ -2720,17 +2720,6 @@ msgid "Name"
 msgstr ""
 
 #. module: connector_netvisor
-#: model:ir.model.fields,field_description:connector_netvisor.field_netvisor_partner__name_extension
-msgid "Name Extension"
-msgstr ""
-
-#. module: connector_netvisor
-#: model:ir.model.fields,field_description:connector_netvisor.field_netvisor_invoice__name_extension
-#: model:ir.model.fields,field_description:connector_netvisor.field_netvisor_payment__name_extension
-msgid "Name extension"
-msgstr ""
-
-#. module: connector_netvisor
 #: model:ir.model.fields,field_description:connector_netvisor.field_account_bank_statement_line__narration_plaintext
 #: model:ir.model.fields,field_description:connector_netvisor.field_account_move__narration_plaintext
 #: model:ir.model.fields,field_description:connector_netvisor.field_account_payment__narration_plaintext

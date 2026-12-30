@@ -50,4 +50,27 @@
         <field name="perm_unlink" eval="0" />
     </record>
 
+    <record id="role_dimension_user" model="ir.model.access">
+        <field name="name">Netvisor dimension user</field>
+        <field name="model_id" ref="connector_netvisor.model_netvisor_dimension" />
+        <field name="group_id" ref="base.group_user" />
+        <field name="perm_read" eval="1" />
+        <field name="perm_write" eval="0" />
+        <field name="perm_create" eval="0" />
+        <field name="perm_unlink" eval="0" />
+    </record>
+
+    <record id="role_dimension_item_user" model="ir.model.access">
+        <field name="name">Netvisor dimension item user</field>
+        <field
+            name="model_id"
+            ref="connector_netvisor.model_netvisor_dimension_item"
+        />
+        <field name="group_id" ref="base.group_user" />
+        <field name="perm_read" eval="1" />
+        <field name="perm_write" eval="0" />
+        <field name="perm_create" eval="0" />
+        <field name="perm_unlink" eval="0" />
+    </record>
+
 </odoo>

@@ -61,7 +61,9 @@ class NetvisorPartnerExportMapper(Component):
             endpoint = "customerlist.nv"
             params = {"keyword": record.ref}
             customers = backend._api_request_get(endpoint, params)
-            _logger.warning(f"Found partner(s) data: {customers}")
+
+            if customers:
+                _logger.debug(f"Found partner(s) data: {customers}")
 
             for customer in customers:
                 if customer.get("Code") == record.ref:

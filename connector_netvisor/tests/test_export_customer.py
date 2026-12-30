@@ -1,0 +1,84 @@
+from .common import NetvisorCommon
+
+
+class TestExportCustomer(NetvisorCommon):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        # The partner exported to the Netvisor test environment to get the
+        # expected XML and the responses in tests/fixtures
+        cls.partner = cls.env["res.partner"].create(
+            {
+                "name": "Testi & Ääkkönen Oy",
+                "is_company": True,
+                "ref": "NVTEST-001",
+                "company_registry": "1234569-8",
+                "street": "Testikatu 1 A 2",
+                "street2": "PL 123",
+                "zip": "00100",
+                "city": "Helsinki",
+                "country_id": cls.env.ref("base.fi").id,
+                "phone": "+358 40 1234567",
+                "email": "info@example.com",
+                "email_invoicing_address": "invoices@example.com",
+                "website": "https://www.example.com",
+                "edicode": "003712345698",
+                "einvoice_operator_id": cls.env.ref(
+                    "l10n_fi_edicode.operator_einvoice_003723327487"
+                ).id,
+                "customer_invoice_transmit_method_id": cls.env.ref(
+                    "account_invoice_transmit_method.mail"
+                ).id,
+                "comment": "<p>Test note</p>",
+            }
+        )
+
+    def _get_partner_bindings(self):
+        return self.env["netvisor.partner"].search([("odoo_id", "=", self.partner.id)])
+
+    def test_export_new_customer_sends_expected_xml_and_creates_binding(self):
+        self.netvisor_responses = {
+            ("GET", "customerlist.nv?keyword=NVTEST-001"): (
+                "customerlist_empty_response.xml"
+            ),
+            ("POST", "customer.nv?method=add"): "customer_add_response.xml",
+        }
+
+        self.partner.action_netvisor_export_record(company_id=self.company.id)
+
+        self.assertEqual(
+            self.get_requested_endpoints(),
+            [
+                ("GET", "customerlist.nv?keyword=NVTEST-001"),
+                ("POST", "customer.nv?method=add"),
+            ],
+        )
+        self.assertNetvisorXml(self.netvisor_requests[1][2], "customer_request.xml")
+        self.assertRecordValues(
+            self._get_partner_bindings(),
+            [{"backend_id": self.backend.id, "external_id": 6}],
+        )
+
+    def test_export_bound_customer_sends_edit_to_bound_id(self):
+        self.env["netvisor.partner"].create(
+            {
+                "backend_id": self.backend.id,
+                "odoo_id": self.partner.id,
+                "external_id": 5,
+            }
+        )
+        self.netvisor_responses = {
+            ("POST", "customer.nv?method=edit&id=5"): "customer_edit_response.xml",
+        }
+
+        self.partner.action_netvisor_export_record(company_id=self.company.id)
+
+        self.assertEqual(
+            self.get_requested_endpoints(),
+            [("POST", "customer.nv?method=edit&id=5")],
+        )
+        self.assertNetvisorXml(self.netvisor_requests[0][2], "customer_request.xml")
+        self.assertRecordValues(
+            self._get_partner_bindings(),
+            [{"backend_id": self.backend.id, "external_id": 5}],
+        )

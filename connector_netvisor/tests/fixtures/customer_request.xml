@@ -1,0 +1,29 @@
+<root>
+    <customer>
+        <customerbaseinformation>
+            <internalidentifier>NVTEST-001</internalidentifier>
+            <externalidentifier>1234569-8</externalidentifier>
+            <name>Testi &amp; Ääkkönen Oy</name>
+            <nameextension />
+            <streetaddress>Testikatu 1 A 2</streetaddress>
+            <additionaladdressline>PL 123</additionaladdressline>
+            <city>Helsinki</city>
+            <postnumber>00100</postnumber>
+            <country type="ISO-3166">FI</country>
+            <phonenumber>+358 40 1234567</phonenumber>
+            <email>info@example.com</email>
+            <homepageuri>https://www.example.com</homepageuri>
+            <isactive>1</isactive>
+            <isprivatecustomer>0</isprivatecustomer>
+            <emailinvoicingaddress>invoices@example.com</emailinvoicingaddress>
+        </customerbaseinformation>
+        <customerfinvoicedetails>
+            <finvoiceaddress>003712345698</finvoiceaddress>
+            <finvoiceroutercode>003723327487</finvoiceroutercode>
+        </customerfinvoicedetails>
+        <customeradditionalinformation>
+            <comment>Test note</comment>
+            <paymentinterest />
+        </customeradditionalinformation>
+    </customer>
+</root>

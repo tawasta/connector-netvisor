@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<Root>
+    <ResponseStatus>
+        <Status>OK</Status>
+        <TimeStamp>1.1.2026 01:23:45</TimeStamp>
+    </ResponseStatus>
+    <Replies>
+        <InsertedDataIdentifier>6</InsertedDataIdentifier>
+    </Replies>
+</Root>

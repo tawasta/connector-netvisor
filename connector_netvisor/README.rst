@@ -75,6 +75,15 @@ The partner name extension (``res_partner_name_extension``) is exported to and
 imported from Netvisor only when ``connector_netvisor_partner_name_extension``
 is installed.
 
+Tests
+=====
+The tests replace the Netvisor API with a fake one: no request leaves Odoo.
+
+The expected XML and the API responses in ``tests/fixtures`` come from real
+exports of the same dummy records to the Netvisor test environment, not from
+the current templates. Elements filled by the optional
+``connector_netvisor_*`` modules are not compared.
+
 Bug Tracker
 ===========
 

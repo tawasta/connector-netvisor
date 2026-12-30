@@ -422,8 +422,8 @@ class NetvisorBackend(models.Model):
     def _parse_response(self, response):
         response_text = response.text
         _logger.debug(response_text)
-        
-        response_dict = xmltodict.parse(response_text)        
+
+        response_dict = xmltodict.parse(response_text)
         headers = response.headers
         root = response_dict.get("Root") or {}
         html = response_dict.get("html") or {}

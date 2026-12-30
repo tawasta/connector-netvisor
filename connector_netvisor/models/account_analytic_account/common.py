@@ -16,13 +16,10 @@ class NetvisorDimensionItem(models.Model):
         ondelete="cascade",
     )
 
-    _sql_constraints = [
-        (
-            "odoo_uniq",
-            "unique(backend_id, odoo_id)",
-            "A Netvisor binding for this analytic tag already exists.",
-        ),
-    ]
+    _odoo_uniq = models.Constraint(
+        "unique(backend_id, odoo_id)",
+        "A Netvisor binding for this analytic tag already exists.",
+    )
 
     def netvisor_import_dimension_item(self, dimension_item):
         """

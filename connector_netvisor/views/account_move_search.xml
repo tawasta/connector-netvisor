@@ -6,7 +6,7 @@
         <field name="inherit_id" ref="account.view_account_invoice_filter" />
         <field name="arch" type="xml">
 
-            <filter name="reversed" position="after">
+            <filter name="in_payment" position="after">
                 <filter
                     name="creditloss"
                     string="Credit loss"

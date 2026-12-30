@@ -2,7 +2,6 @@ import logging
 
 from psycopg2 import IntegrityError
 
-from odoo import _
 from odoo.exceptions import ValidationError
 
 from odoo.addons.component.core import Component
@@ -73,7 +72,9 @@ class NetvisorPartnerImportMapper(Component):
             and values.get("company_registry")
             and values.get("street")
         ):
-            _logger.debug(_("Search for existing partner by business and street"))
+            _logger.debug(
+                self.env._("Search for existing partner by business and street")
+            )
             existing_record = odoo_model.search(
                 [
                     ("company_registry", "=", values["company_registry"]),
@@ -83,24 +84,24 @@ class NetvisorPartnerImportMapper(Component):
 
         # 2. Search for existing partner by business id
         if not existing_record and values.get("company_registry"):
-            _logger.debug(_("Search for existing partner by business id"))
+            _logger.debug(self.env._("Search for existing partner by business id"))
             existing_record = odoo_model.search(
                 [("company_registry", "=", values["company_registry"])]
             )
 
         # 3. Search for existing partner by customer ref
         if not existing_record and values.get("ref"):
-            _logger.debug(_("Search for existing partner by customer ref"))
+            _logger.debug(self.env._("Search for existing partner by customer ref"))
             existing_record = odoo_model.search([("ref", "=", values["ref"])])
 
         # 4. Search for existing partner by email
         if not existing_record and values.get("email"):
-            _logger.debug(_("Search for existing partner by email"))
+            _logger.debug(self.env._("Search for existing partner by email"))
             existing_record = odoo_model.search([("email", "=ilike", values["email"])])
 
         # 5. Search for existing partner by exact name and street
         if not existing_record and values.get("name") and values.get("street"):
-            _logger.debug(_("Search for existing partner by name and street"))
+            _logger.debug(self.env._("Search for existing partner by name and street"))
             existing_record = odoo_model.search(
                 [
                     ("name", "=ilike", values["name"]),
@@ -110,10 +111,11 @@ class NetvisorPartnerImportMapper(Component):
 
         if existing_record and len(existing_record) > 1:
             raise ValidationError(
-                _(
-                    "Found multiple matching records: " "{} with values {}".format(
-                        existing_record.ids, values
-                    )
+                self.env._(
+                    "Found multiple matching records: "
+                    "%(records)s with values %(values)s",
+                    records=str(existing_record.ids),
+                    values=str(values),
                 )
             )
 
@@ -135,13 +137,14 @@ class NetvisorPartnerImportMapper(Component):
                     values["supplier_rank"] = 1
 
                 existing_record.with_context(skip_export=True).write(values)
-            except IntegrityError:
+            except IntegrityError as e:
                 # Binding already exists
+                _logger.warning("IntegrityError occurred while updating partner: %s", e)
                 pass
-            return _(
-                "Updated values for partner '{}' with ID {}".format(
-                    existing_record.display_name, existing_record.id
-                )
+            return self.env._(
+                "Updated values for partner '%(partner)s' with ID %(partner_id)s",
+                partner=existing_record.display_name,
+                partner_id=existing_record.id,
             )
         elif import_create:
             # No partner found. Create a new partner and binding
@@ -154,13 +157,15 @@ class NetvisorPartnerImportMapper(Component):
             binding_values["odoo_id"] = existing_record.id
             netvisor_model.create(binding_values)
 
-            return _(
-                "Created a new partner '{}' with ID {}".format(
-                    existing_record.display_name, existing_record.id
-                )
+            return self.env._(
+                "Created a new partner '%(partner)s' with ID %(partner_id)s",
+                partner=existing_record.display_name,
+                partner_id=existing_record.id,
             )
         else:
-            return _("Did not create or update partner due to importer settings")
+            return self.env._(
+                "Did not create or update partner due to importer settings"
+            )
 
     # Netvisor, Odoo
     def _get_partner_base(self, record):

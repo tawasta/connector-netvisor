@@ -1,9 +1,12 @@
+import logging
+
 from psycopg2 import IntegrityError
 
-from odoo import _
 from odoo.exceptions import UserError
 
 from odoo.addons.component.core import Component
+
+_logger = logging.getLogger(__name__)
 
 
 class NetvisorProductExportMapper(Component):
@@ -42,7 +45,9 @@ class NetvisorProductExportMapper(Component):
             # Update existing record in Netvisor
             endpoint = f"product.nv?method=edit&id={binding.external_id}"
             backend._api_request_post(endpoint, xml_string)
-            msg = _(f"Updated product '{record.display_name}'")
+            msg = self.env._(
+                "Updated product '%(product)s'", product=record.display_name
+            )
         else:
             res = backend._api_request_post("product.nv?method=add", xml_string)
 
@@ -55,14 +60,19 @@ class NetvisorProductExportMapper(Component):
                             "odoo_id": record.id,
                         }
                     )
-                except IntegrityError:
+                except IntegrityError as e:
                     # Binding already exists
+                    _logger.warning(
+                        "IntegrityError occurred while creating binding: %s", e
+                    )
                     pass
 
-                msg = _(f"Created product '{record.display_name}'")
+                msg = self.env._(
+                    "Created product '%(product)s'", product=record.display_name
+                )
             else:
                 raise UserError(
-                    _(
+                    self.env._(
                         "Something went wrong when exporting product. "
                         "Please see log for more details"
                     )

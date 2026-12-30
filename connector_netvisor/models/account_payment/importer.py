@@ -1,7 +1,6 @@
 import logging
 from datetime import datetime
 
-from odoo import _
 from odoo.exceptions import ValidationError
 
 from odoo.addons.component.core import Component
@@ -42,14 +41,14 @@ class NetvisorPaymentImportMapper(Component):
 
         if existing_binding:
             # Updating payments is not implemented
-            return _("Payment already imported. Nothing to do")
+            return self.env._("Payment already imported. Nothing to do")
 
         # No existing binding
         binding_values = {"backend_id": backend.id, "external_id": netvisor_key}
 
         invoice_number = record.get("InvoiceNumber").get("#text")
         if not invoice_number:
-            raise ValidationError(_("Payment doesn't include invoice number"))
+            raise ValidationError(self.env._("Payment doesn't include invoice number"))
 
         invoice = self.env["account.move"].search(
             [
@@ -61,21 +60,25 @@ class NetvisorPaymentImportMapper(Component):
         if not invoice:
             # If invoice is not found, assume it's created outside Odoo,
             # or has been deleted from Odoo, and doesn't need actions
-            return _("Can't find an invoice to match the payment to")
+            return self.env._("Can't find an invoice to match the payment to")
 
         if len(invoice) != 1:
-            raise ValidationError(_(f"Found more than one invoice {invoice_number}"))
+            raise ValidationError(
+                self.env._(
+                    "Found more than one invoice %(invoice)s", invoice=invoice_number
+                )
+            )
 
         if invoice.payment_state == "paid":
-            return _("Invoice is already fully paid. Nothing to do")
+            return self.env._("Invoice is already fully paid. Nothing to do")
 
         if invoice.payment_state == "reversed":
-            return _("Invoice is reversed. Nothing to do")
+            return self.env._("Invoice is reversed. Nothing to do")
 
         # Payment register has slightly different field names
         # Let's copy the dict to leave original account.payment dict intact
         payment_register_values = payment_values.copy()
-        payment_register_values["communication"] = payment_register_values.pop("ref")
+        payment_register_values["communication"] = payment_register_values.pop("memo")
         payment_register_values["payment_date"] = payment_register_values.pop("date")
         payment_register_values.pop("payment_method")
 
@@ -90,11 +93,11 @@ class NetvisorPaymentImportMapper(Component):
         binding_values["odoo_id"] = payment.id
         netvisor_model.create(binding_values)
 
-        return _(f"Created payment '{payment.id}'")
+        return self.env._("Created payment '%(payment)s'", payment=payment.id)
 
     # Netvisor, Odoo
     direct = [
-        ("ReferenceNumber", "ref"),
+        ("ReferenceNumber", "memo"),
     ]
 
     @mapping

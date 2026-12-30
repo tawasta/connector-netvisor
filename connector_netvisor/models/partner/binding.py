@@ -1,4 +1,4 @@
-from odoo import _, fields, models
+from odoo import fields, models
 
 
 class NetvisorPartner(models.Model):
@@ -16,13 +16,10 @@ class NetvisorPartner(models.Model):
         ondelete="cascade",
     )
 
-    _sql_constraints = [
-        (
-            "odoo_uniq",
-            "unique(backend_id, odoo_id)",
-            "A Netvisor binding for this record already exists.",
-        ),
-    ]
+    _odoo_uniq = models.Constraint(
+        "unique(backend_id, odoo_id)",
+        "A Netvisor binding for this record already exists.",
+    )
 
     def netvisor_import_customers(self, company=False):
         """
@@ -37,7 +34,10 @@ class NetvisorPartner(models.Model):
             self = self.with_context(company_id=backend.company_id.id)
 
         for record in customers:
-            job_desc = _("Netvisor: import customer '{}'".format(record.get("Name")))
+            job_desc = self.env._(
+                "Netvisor: import customer '%(customer)s'",
+                customer=record.get("Name"),
+            )
             self.with_delay(description=job_desc).netvisor_import_customer(
                 record.get("Netvisorkey"), backend.company_id
             )
@@ -84,10 +84,9 @@ class NetvisorPartner(models.Model):
             self = self.with_context(company_id=backend.company_id.id)
 
         for record in suppliers:
-            job_desc = _(
-                "Netvisor: import supplier '{}'".format(
-                    record.get("VendorBaseInformation").get("Name")
-                )
+            job_desc = self.env._(
+                "Netvisor: import supplier '%(supplier)s'",
+                supplier=record.get("VendorBaseInformation").get("Name"),
             )
             self.with_delay(description=job_desc).netvisor_import_supplier(
                 record.get("NetvisorKey"), backend.company_id

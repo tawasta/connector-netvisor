@@ -1,4 +1,4 @@
-from odoo import _, fields, models
+from odoo import fields, models
 from odoo.exceptions import UserError
 
 
@@ -51,8 +51,9 @@ class NetvisorBinding(models.AbstractModel):
 
         if not backend:
             raise UserError(
-                _("Please configure a Netvisor backend for company {}.").format(
-                    isinstance(company, int) and company or company.name
+                self.env._(
+                    "Please configure a Netvisor backend for company %(company)s.",
+                    company=isinstance(company, int) and company or company.name,
                 )
             )
 

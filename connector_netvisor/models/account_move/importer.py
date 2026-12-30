@@ -1,6 +1,5 @@
 import logging
 
-from odoo import _
 from odoo.exceptions import ValidationError
 
 from odoo.addons.component.core import Component
@@ -28,7 +27,9 @@ class NetvisorInvoiceImportMapper(Component):
         )
 
         if not binding:
-            raise ValidationError(_("Please send the invoice to Netvisor first"))
+            raise ValidationError(
+                self.env._("Please send the invoice to Netvisor first")
+            )
 
         if record.is_sale_document():
             endpoint = f"getsalesinvoice.nv?netvisorkey={binding.external_id}"
@@ -37,13 +38,13 @@ class NetvisorInvoiceImportMapper(Component):
         else:
             # No other invoice types are supported
             raise ValidationError(
-                _("Only customer and supplier invoices are supported")
+                self.env._("Only customer and supplier invoices are supported")
             )
 
         invoice = binding.backend_id._api_request_get(endpoint)
 
         if not invoice:
-            return _("Invoice not found from Netvisor")
+            return self.env._("Invoice not found from Netvisor")
 
         res = ""
 
@@ -52,7 +53,12 @@ class NetvisorInvoiceImportMapper(Component):
             "PurchaseInvoiceNumber"
         )
         if invoice_number and record.name != invoice_number:
-            res += _("Updated invoice number to %s", invoice_number) + "\n"
+            res += (
+                self.env._(
+                    "Updated invoice number to %(number)s", number=invoice_number
+                )
+                + "\n"
+            )
             record.name = invoice_number
 
         # If payment reference doesn't match, update it
@@ -60,7 +66,13 @@ class NetvisorInvoiceImportMapper(Component):
             "PurchaseInvoiceReferencenumber"
         )
         if payment_reference and record.payment_reference != payment_reference:
-            res += _("Updated payment reference to %s", payment_reference) + "\n"
+            res += (
+                self.env._(
+                    "Updated payment reference to %(reference)s",
+                    reference=payment_reference,
+                )
+                + "\n"
+            )
             record.payment_reference = payment_reference
 
         # If invoice date doesn't match, update it
@@ -74,17 +86,17 @@ class NetvisorInvoiceImportMapper(Component):
 
         if record.netvisor_status != invoice_status:
             res += (
-                _(
-                    "Updated Netvisor status from '%s' to '%s'",
-                    record.netvisor_status,
-                    invoice_status,
+                self.env._(
+                    "Updated Netvisor status from '%(old_status)s' to '%(new_status)s'",
+                    old_status=record.netvisor_status,
+                    new_status=invoice_status,
                 )
                 + "\n"
             )
             binding.action_update_invoice_status(invoice_status)
 
         if not res:
-            res = _("Invoice details are up to date. Nothing to do")
+            res = self.env._("Invoice details are up to date. Nothing to do")
 
         return res
 
@@ -120,7 +132,7 @@ class NetvisorInvoiceImportMapper(Component):
 
         if existing_binding and not update:
             # Updating purchase invoices is not implemented
-            return _("Purchase invoice already imported. Nothing to do")
+            return self.env._("Purchase invoice already imported. Nothing to do")
 
         account_move = self.env["account.move"]
 
@@ -145,7 +157,7 @@ class NetvisorInvoiceImportMapper(Component):
 
                 self.env["ir.attachment"].create(values)
                 values.pop("datas")
-                _logger.debug("Created attachment with values %s" % values)
+                _logger.debug(f"Created attachment with values {values}")
 
             # Create a binding
             binding_values = {
@@ -156,15 +168,19 @@ class NetvisorInvoiceImportMapper(Component):
             }
 
             netvisor_model.create(binding_values)
-            msg = _(f"Updated invoice with Odoo ID '{invoice.id}'")
+            msg = self.env._(
+                "Updated invoice with Odoo ID '%(invoice_id)s'", invoice_id=invoice.id
+            )
         else:
             # Update the invoice information
             existing_binding.netvisor_raw_content += "\n" + str(raw_response)
             invoice = existing_binding.odoo_id
             invoice.invoice_line_ids = False
             invoice.write(values)
-            invoice.message_post(body=_("Updated values from Netvisor"))
-            msg = _(f"Updated invoice with Odoo ID '{invoice.id}'")
+            invoice.message_post(body=self.env._("Updated values from Netvisor"))
+            msg = self.env._(
+                "Updated invoice with Odoo ID '%(invoice_id)s'", invoice_id=invoice.id
+            )
 
         return msg
 
@@ -369,6 +385,9 @@ class NetvisorInvoiceImportMapper(Component):
 
             if not tax:
                 # Tax not found in Odoo, create one
+                # "price_include" is computed, only the override can be set
+                tax_vals.pop("price_include")
+                tax_vals["price_include_override"] = "tax_excluded"
                 tax_vals["name"] = f"{vat_percent} %"
                 tax = AccountTax.create(tax_vals)
 

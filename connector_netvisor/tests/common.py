@@ -81,7 +81,8 @@ class NetvisorCommon(TransactionComponentCase):
 
     def setUp(self):
         super().setUp()
-        # (method, endpoint): response fixture, set by each test
+        # (method, endpoint): response fixture, or (status code, fixture or
+        # None for an empty body), set by each test
         self.netvisor_responses = {}
         # (method, endpoint, content) of every request made
         self.netvisor_requests = []
@@ -96,10 +97,15 @@ class NetvisorCommon(TransactionComponentCase):
     def _fake_request(self, method, url, content=None):
         endpoint = url.removeprefix(f"{NETVISOR_HOST}/")
         self.netvisor_requests.append((method, endpoint, content))
-        fixture = self.netvisor_responses.get((method, endpoint))
-        if not fixture:
+        response = self.netvisor_responses.get((method, endpoint))
+        if not response:
             raise AssertionError(f"Unexpected Netvisor request: {method} {endpoint}")
-        return httpx.Response(200, text=self.read_fixture(fixture))
+        if isinstance(response, tuple):
+            status_code, fixture = response
+        else:
+            status_code, fixture = 200, response
+        text = self.read_fixture(fixture) if fixture else ""
+        return httpx.Response(status_code, text=text)
 
     def _fake_get(self, url, **kwargs):
         return self._fake_request("GET", url)

@@ -528,9 +528,9 @@ backend’s company is exported)</li>
 </div>
 <div class="section" id="changelog">
 <h1><a class="toc-backref" href="#toc-entry-13">Changelog</a></h1>
-<p>19.0.1.0.4 (2026-12-30)</p>
+<p>19.0.1.1.0 (2026-12-30)</p>
 <ul class="simple">
-<li>Move the optional fields to bridge modules:
+<li>Move optional fields/functionalities to bridge modules:
 <tt class="docutils literal">connector_netvisor_invoice_description</tt>,
 <tt class="docutils literal">connector_netvisor_invoice_overdue_interest</tt> and
 <tt class="docutils literal">connector_netvisor_partner_name_extension</tt></li>
@@ -540,7 +540,11 @@ products</li>
 <li>Use each record’s own company when exporting or importing several
 records</li>
 <li>Read access to Netvisor dimensions for internal users</li>
-<li>Tests for customer and product export</li>
+<li>Smarter API response handling</li>
+<li>API errors are detected from the HTTP status code. A Netvisor server
+error or an unreadable answer is retried as a job, and an invoice
+stays marked as sent; an empty list is returned as an empty list</li>
+<li>Tests for customer and product export, and for parsing API responses</li>
 </ul>
 <p>19.0.1.0.1 (2026-12-22)</p>
 <ul class="simple">

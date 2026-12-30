@@ -3,6 +3,7 @@ import hmac
 import logging
 import uuid
 from datetime import datetime, timedelta
+from xml.parsers.expat import ExpatError
 
 import httpx
 import xmltodict
@@ -13,6 +14,36 @@ from odoo.exceptions import ValidationError
 from odoo.addons.queue_job.exception import RetryableJobError
 
 _logger = logging.getLogger(__name__)
+
+# Root elements holding a list of records, and the element of one record
+NETVISOR_LIST_ELEMENTS = {
+    "Customerlist": "Customer",
+    "Vendors": "Vendor",
+    "DimensionNameList": "DimensionName",
+    "ProductList": "Product",
+    "SalesPaymentList": "SalesPayment",
+    "PurchaseInvoiceList": "PurchaseInvoice",
+    "employees": "employee",
+}
+# Root elements repeated once per record
+NETVISOR_REPEATED_ELEMENTS = ("PayrollRatios",)
+# Root elements holding one record
+NETVISOR_RECORD_ELEMENTS = (
+    "Replies",
+    "Customer",
+    "Vendor",
+    "Product",
+    "SalesInvoice",
+    "PurchaseInvoice",
+    "employee",
+)
+
+
+def _as_list(value):
+    """Return the records as a list: xmltodict gives one record as a dict"""
+    if not value:
+        return []
+    return value if isinstance(value, list) else [value]
 
 
 class NetvisorBackend(models.Model):
@@ -417,137 +448,91 @@ class NetvisorBackend(models.Model):
         )
         return existing_job
 
-    # TODO: Make smarter response handling
-    # flake8: noqa: C901
     def _parse_response(self, response):
-        response_text = response.text
-        _logger.debug(response_text)
+        """
+        Return the content of a Netvisor response
 
-        response_dict = xmltodict.parse(response_text)
-        headers = response.headers
-        root = response_dict.get("Root") or {}
-        html = response_dict.get("html") or {}
-        html_head = html.get("head", {})
-
-        if not root:
-            _logger.warning(f"Root element not found: {response_dict}")
-
-        if html:
-            # For some error responses, Netvisor returns an HTML response
-            # Try to parse the error message from the HTML title.
-            _logger.warning(f"HTML response received: {html}")
-            html_title = html_head.get("title", "")
-            if html_title == "403 Forbidden":
-                raise ValidationError(
-                    self.env._(
-                        "You are not authorized to access this resource (403). \n"
-                        "Please check your Netvisor integration permissions."
-                    )
-                )
-            elif html_title == "502 Bad Gateway":
-                raise ValidationError(
-                    self.env._(
-                        "Netvisor API is currently unavailable (502). \n"
-                        "Please try again later."
-                    )
-                )
-
+        :param response: httpx response
+        :return: a list of records from a list endpoint, one record as a dict,
+            or {} when Netvisor returns only the response status
+        """
+        _logger.debug(response.text)
+        root = self._get_response_root(response)
         status_code = response.status_code
-
-        if status_code == 404:
-            raise ValidationError(self.env._("This endpoint doesn't seem to exist."))
-
-        try:
-            response_status = root.get("ResponseStatus") or {}
-        except AttributeError as e:
-            raise Exception(
-                f"Error while trying to parse response '{root}': '{e}'"
-            ) from e
-
-        response_status_list = response_status.get("Status")
-
-        _logger.debug(headers)
-        _logger.debug(root.keys())
-        _logger.debug(response_status)
-
-        if response_status_list and response_status_list[0] == "FAILED":
-            raise ValidationError(response_status_list[1])
-
-        # TODO: smarter response handling
-        if root.get("Replies"):
-            res = root.get("Replies")
-        elif "Customerlist" in root:
-            res = root.get("Customerlist") and root["Customerlist"].get("Customer")
-            if isinstance(res, dict):
-                # Always put customers in a list
-                res = [res]
-        elif "Customer" in root:
-            res = root.get("Customer", {})
-        elif "Vendors" in root:
-            res = root.get("Vendors") and root["Vendors"].get("Vendor", {})
-            if isinstance(res, dict):
-                # Always put vendors in a list
-                res = [res]
-        elif "Vendor" in root:
-            res = root.get("Vendor", {})
-        elif "DimensionNameList" in root:
-            res = root.get("DimensionNameList") and root["DimensionNameList"].get(
-                "DimensionName", {}
-            )
-            if isinstance(res, dict):
-                # Always put dimensions in a list
-                res = [res]
-        elif "Product" in root:
-            res = root.get("Product", {})
-        elif "ProductList" in root:
-            res = root.get("ProductList") and root["ProductList"].get("Product", {})
-            if isinstance(res, dict):
-                # Always put products in a list
-                res = [res]
-        elif "SalesInvoice" in root:
-            res = root.get("SalesInvoice", {})
-        elif "SalesPaymentList" in root:
-            res = root.get("SalesPaymentList") and root["SalesPaymentList"].get(
-                "SalesPayment", {}
-            )
-            if isinstance(res, dict):
-                # Always put payments in a list
-                res = [res]
-        elif "PurchaseInvoice" in root:
-            res = root.get("PurchaseInvoice", {})
-        elif "PurchaseInvoiceList" in root:
-            res = root.get("PurchaseInvoiceList") and root["PurchaseInvoiceList"].get(
-                "PurchaseInvoice", {}
-            )
-            if isinstance(res, dict):
-                # Always put invoices in a list
-                res = [res]
-        elif "PayrollRatios" in root:
-            res = root.get("PayrollRatios", {})
-            if isinstance(res, dict):
-                # Always put ratios in a list
-                res = [res]
-        elif "employee" in root:
-            res = root.get("employee")
-        elif "employees" in root:
-            res = root.get("employees") and root["employees"].get("employee", {})
-            if isinstance(res, dict):
-                # Always put employees in a list
-                res = [res]
-        elif root.keys() and len(root.keys()) == 1:
-            # Some endpoints just return the ResponseStatus
-            res = {}
-        else:
-            _logger.error(root)
-            raise ValidationError(
+        if root is not None:
+            # Netvisor's own message tells more than the HTTP status
+            self._check_failed_status(root)
+        # Netvisor may have handled the request despite a server error or an
+        # unreadable answer: retry the job, and don't treat it as a rejection
+        # (an invoice stays marked as sent)
+        if status_code >= 500:
+            raise RetryableJobError(self._get_http_error_message(status_code))
+        if response.is_error:
+            raise ValidationError(self._get_http_error_message(status_code))
+        if root is None:
+            raise RetryableJobError(
                 self.env._("Netvisor API response could not be parsed!")
             )
+        return self._get_response_content(root)
 
-        if res is None:
-            # Return iterable response
-            res = {}
+    def _get_response_root(self, response):
+        """Return the Root element as a dict, or None for a body that isn't
+        XML (e.g. an HTML error page)"""
+        try:
+            root = xmltodict.parse(response.text).get("Root")
+        except ExpatError:
+            _logger.warning(
+                "Netvisor response (%s) is not XML: %s",
+                response.status_code,
+                response.text[:1000],
+            )
+            return None
+        return root if isinstance(root, dict) else {}
 
-        return res
+    def _check_failed_status(self, root):
+        status = (root.get("ResponseStatus") or {}).get("Status")
+        # A FAILED status is followed by the error message
+        statuses = _as_list(status)
+        if statuses and statuses[0] == "FAILED":
+            raise ValidationError(
+                statuses[1]
+                if len(statuses) > 1
+                else self.env._("Netvisor API request failed")
+            )
+
+    def _get_http_error_message(self, status_code):
+        if status_code == 403:
+            return self.env._(
+                "You are not authorized to access this resource (403). \n"
+                "Please check your Netvisor integration permissions."
+            )
+        if status_code == 404:
+            return self.env._("This endpoint doesn't seem to exist.")
+        if status_code >= 500:
+            return self.env._(
+                "Netvisor API is currently unavailable (%(status)s). \n"
+                "Please try again later.",
+                status=status_code,
+            )
+        return self.env._(
+            "Netvisor API request failed (%(status)s)", status=status_code
+        )
+
+    def _get_response_content(self, root):
+        for list_element, record_element in NETVISOR_LIST_ELEMENTS.items():
+            if list_element in root:
+                return _as_list((root[list_element] or {}).get(record_element))
+        for element in NETVISOR_REPEATED_ELEMENTS:
+            if element in root:
+                return _as_list(root[element])
+        for element in NETVISOR_RECORD_ELEMENTS:
+            if element in root:
+                return root[element] or {}
+        if list(root) == ["ResponseStatus"]:
+            # Some endpoints return only the response status
+            return {}
+        _logger.error(root)
+        raise ValidationError(self.env._("Netvisor API response could not be parsed!"))
 
     # endregion
 

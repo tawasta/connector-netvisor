@@ -65,6 +65,9 @@ Features
 - Importing purchase invoices from Netvisor
 - Exporting purchase invoice status to Netvisor
 
+The invoice description (``account_invoice_description``) is sent to Netvisor
+only when ``connector_netvisor_invoice_description`` is installed.
+
 Bug Tracker
 ===========
 

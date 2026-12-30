@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <template
+        id="netvisor_salesinvoice"
+        inherit_id="connector_netvisor.netvisor_salesinvoice"
+    >
+        <xpath expr="//salesInvoicePrivateComment" position="attributes">
+            <attribute name="t-esc">invoice.description or ''</attribute>
+        </xpath>
+    </template>
+
+    <template
+        id="netvisor_purchaseinvoice"
+        inherit_id="connector_netvisor.netvisor_purchaseinvoice"
+    >
+        <!-- Only the invoice comment, not the comments of the invoice lines -->
+        <xpath expr="//purchaseInvoice/comment" position="attributes">
+            <attribute name="t-esc">invoice.description or ''</attribute>
+        </xpath>
+    </template>
+
+    <template
+        id="netvisor_purchaseinvoicepostingdata"
+        inherit_id="connector_netvisor.netvisor_purchaseinvoicepostingdata"
+    >
+        <xpath expr="//purchaseInvoicePostingData/comment" position="attributes">
+            <attribute name="t-esc">invoice.description or ''</attribute>
+        </xpath>
+    </template>
+
+</odoo>

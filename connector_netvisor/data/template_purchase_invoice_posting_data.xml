@@ -11,7 +11,7 @@
                 <status>approved</status>
                 <eventDate format="ansi" t-esc="invoice.date.isoformat() or ''" />
                 <isReadyForAccounting>0</isReadyForAccounting>
-                <comment t-esc="invoice.description" />
+                <comment />
 
                 <t
                     t-set="invoice_lines"

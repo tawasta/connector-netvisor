@@ -80,6 +80,24 @@ class TestExportProduct(NetvisorCommon):
 
         self.assertNetvisorXml(self.netvisor_requests[0][2], "product_request.xml")
 
+    def test_export_products_of_two_companies_go_to_own_backends(self):
+        other_company = self.env["res.company"].create(
+            {"name": "Other Netvisor Test Company", "company_registry": "1234569-8"}
+        )
+        other_backend = self.backend.copy({"company_id": other_company.id})
+        other_product = self.env["product.product"].create(
+            {"name": "Other company product", "company_id": other_company.id}
+        )
+        self.product.company_id = self.company
+        self.netvisor_responses = {
+            ("POST", "product.nv?method=add"): "product_add_response.xml",
+        }
+
+        (other_product | self.product).action_netvisor_export_record(use_queue=False)
+
+        self.assertEqual(other_product.netvisor_bind_ids.backend_id, other_backend)
+        self.assertEqual(self.product.netvisor_bind_ids.backend_id, self.backend)
+
     def test_export_bound_product_sends_edit_to_bound_id(self):
         self.env["netvisor.product"].create(
             {

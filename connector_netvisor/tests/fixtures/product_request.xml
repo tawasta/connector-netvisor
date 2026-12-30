@@ -1,0 +1,24 @@
+<root>
+    <product>
+        <productbaseinformation>
+            <productcode>NVTEST-P001</productcode>
+            <productgroup>Goods</productgroup>
+            <name>Öljyämpäri</name>
+            <description>Sales description &amp; &lt;test&gt;</description>
+            <unitprice type="net">12.5</unitprice>
+            <unit>Units</unit>
+            <purchaseprice>7.25</purchaseprice>
+            <isactive>1</isactive>
+            <issalesproduct>1</issalesproduct>
+            <primaryeancode type="ean13">2001234567893</primaryeancode>
+        </productbaseinformation>
+        <productbookkeepingdetails>
+            <defaultvatpercentage>25.5</defaultvatpercentage>
+            <defaultdomesticaccountnumber>3000</defaultdomesticaccountnumber>
+        </productbookkeepingdetails>
+        <productadditionalinformation>
+            <productnetweight>1,5</productnetweight>
+            <productweightunit>kg</productweightunit>
+        </productadditionalinformation>
+    </product>
+</root>

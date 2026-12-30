@@ -68,7 +68,7 @@ class TestExportCustomer(NetvisorCommon):
             }
         )
         self.netvisor_responses = {
-            ("POST", "customer.nv?method=edit&id=5"): "customer_edit_response.xml",
+            ("POST", "customer.nv?method=edit&id=5"): "edit_response.xml",
         }
 
         self.partner.action_netvisor_export_record(company_id=self.company.id)

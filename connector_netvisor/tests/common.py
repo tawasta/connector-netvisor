@@ -55,8 +55,18 @@ class NetvisorCommon(TransactionComponentCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.company = cls.env["res.company"].create(
-            {"name": "Netvisor Test Company", "company_registry": "7654321-2"}
+            {
+                "name": "Netvisor Test Company",
+                "company_registry": "7654321-2",
+                "country_id": cls.env.ref("base.fi").id,
+            }
         )
+        # The test company is the current company, as for a user of the
+        # backend's company. Company-dependent values are created for it.
+        cls.env = cls.env(
+            context=dict(cls.env.context, allowed_company_ids=[cls.company.id])
+        )
+        cls.company = cls.company.with_env(cls.env)
         cls.backend = cls.env["netvisor.backend"].create(
             {
                 "company_id": cls.company.id,

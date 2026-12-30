@@ -2775,7 +2775,32 @@ msgstr ""
 #: code:addons/connector_netvisor/models/netvisor_backend.py:0
 #, python-format
 msgid "Netvisor API response could not be parsed!"
+msgstr "Netvisorin rajapinnan vastausta ei voitu lukea!"
+
+#. module: connector_netvisor
+#. odoo-python
+#: code:addons/connector_netvisor/models/netvisor_backend.py:0
+#, python-format
+msgid ""
+"Netvisor API is currently unavailable (%(status)s). \n"
+"Please try again later."
 msgstr ""
+"Netvisorin rajapinta ei ole juuri nyt käytettävissä (%(status)s). \n"
+"Yritä myöhemmin uudelleen."
+
+#. module: connector_netvisor
+#. odoo-python
+#: code:addons/connector_netvisor/models/netvisor_backend.py:0
+#, python-format
+msgid "Netvisor API request failed"
+msgstr "Netvisorin rajapintapyyntö epäonnistui"
+
+#. module: connector_netvisor
+#. odoo-python
+#: code:addons/connector_netvisor/models/netvisor_backend.py:0
+#, python-format
+msgid "Netvisor API request failed (%(status)s)"
+msgstr "Netvisorin rajapintapyyntö epäonnistui (%(status)s)"
 
 #. module: connector_netvisor
 #. odoo-python
@@ -3055,6 +3080,13 @@ msgstr "Netvisor: tuo dimensiot yritykselle %(company)s"
 #, python-format
 msgid "Netvisor: import invoice status for '%(invoice)s'"
 msgstr "Netvisor: tuo laskun tila kohteelle '%(invoice)s'"
+
+#. module: connector_netvisor
+#. odoo-python
+#: code:addons/connector_netvisor/models/netvisor_backend.py:0
+#, python-format
+msgid "Netvisor: import invoice status for invoice '%(invoice)s'"
+msgstr "Netvisor: tuo laskun '%(invoice)s' tila"
 
 #. module: connector_netvisor
 #. odoo-python
@@ -4968,7 +5000,7 @@ msgstr ""
 #: code:addons/connector_netvisor/models/netvisor_backend.py:0
 #, python-format
 msgid "This endpoint doesn't seem to exist."
-msgstr ""
+msgstr "Tätä rajapinnan osoitetta ei näytä olevan olemassa."
 
 #. module: connector_netvisor
 #: model:ir.model.fields,help:connector_netvisor.field_netvisor_partner__email_normalized
@@ -5733,6 +5765,17 @@ msgstr ""
 #: model:ir.model.fields,help:connector_netvisor.field_netvisor_backend__auto_open_refunds
 msgid "When sending a refund invoice, mark it as sent (open)"
 msgstr "Lähettäessä hyvitystä, merkkaa se lähetetyksi (avoimeksi)"
+
+#. module: connector_netvisor
+#. odoo-python
+#: code:addons/connector_netvisor/models/netvisor_backend.py:0
+#, python-format
+msgid ""
+"You are not authorized to access this resource (403). \n"
+"Please check your Netvisor integration permissions."
+msgstr ""
+"Sinulla ei ole oikeutta tähän resurssiin (403). \n"
+"Tarkista Netvisor-integraation käyttöoikeudet."
 
 #. module: connector_netvisor
 #: model:ir.model.fields,help:connector_netvisor.field_account_bank_statement_line__netvisor_delayed_send

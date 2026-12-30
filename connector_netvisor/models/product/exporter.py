@@ -23,9 +23,9 @@ class NetvisorProductExportMapper(Component):
         :param record: Product record
         :return:
         """
-        # Force record company for property fields
-        if record.company_id:
-            record = record.with_company(record.company_id.id)
+        # Read company-dependent values (cost, income account, taxes) for the
+        # backend's company
+        record = record.with_company(backend.company_id)
         binding_model = self.env["netvisor.product"].with_context(active_test=False)
 
         binding = binding_model.search(

@@ -28,8 +28,13 @@
                 </productbaseinformation>
                 <productbookkeepingdetails>
                     <!-- TODO: Check for multiple taxes -->
+                    <!-- A product without a company has the taxes of every company -->
+                    <t
+                        t-set="company_taxes"
+                        t-value="product.taxes_id._filter_taxes_by_company(product.env.company)"
+                    />
                     <defaultvatpercentage
-                        t-esc="product.taxes_id and product.taxes_id[0].amount or 0"
+                        t-esc="company_taxes and company_taxes[0].amount or 0"
                     />
                     <defaultdomesticaccountnumber
                         t-esc="product.property_account_income_id.code"

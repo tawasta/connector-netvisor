@@ -17,12 +17,12 @@ class Product(models.Model):
         """
         for record in self:
             netvisor_model = self.env["netvisor.product"]
+            record_company_id = company_id or record.company_id.id
 
-            if not company_id and record.company_id:
-                company_id = record.company_id.id
-
-            if company_id:
-                netvisor_model = netvisor_model.with_context(company_id=company_id)
+            if record_company_id:
+                netvisor_model = netvisor_model.with_context(
+                    company_id=record_company_id
+                )
 
             if use_queue:
                 # Queued sending
@@ -31,21 +31,23 @@ class Product(models.Model):
                     product=record.display_name,
                 )
                 netvisor_model.with_delay(description=job_desc).netvisor_export_product(
-                    record, company_id
+                    record, record_company_id
                 )
             else:
                 # Immediate sending
-                netvisor_model.netvisor_export_product(record, company_id)
+                netvisor_model.netvisor_export_product(record, record_company_id)
 
     def action_netvisor_import_record(self, company_id=False):
         for record in self:
             netvisor_model = self.env["netvisor.product"]
+            record_company_id = company_id or record.company_id.id
 
-            if not company_id and record.company_id:
-                company_id = record.company_id.id
-
-            if company_id:
-                netvisor_model = netvisor_model.with_context(company_id=company_id)
+            if record_company_id:
+                netvisor_model = netvisor_model.with_context(
+                    company_id=record_company_id
+                )
 
             for binding in record.netvisor_bind_ids:
-                netvisor_model.netvisor_import_product(binding.external_id, company_id)
+                netvisor_model.netvisor_import_product(
+                    binding.external_id, record_company_id
+                )

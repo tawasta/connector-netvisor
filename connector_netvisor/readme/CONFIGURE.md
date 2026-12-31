@@ -3,18 +3,20 @@
 
 ### Creating API keys
 1. Go to https://login.netvisor.fi/ and login
-2. From top-left (your company name) go to `API identifiers`
-3. Click `Create new API identifier`
-4. Please note the `User ID` and `Key` generated. You will need them later
+2. From top-left (your company name) go to `API identifiers` (`Ohjelmistorajapintatunnukset`)
+3. Click `Create new API identifier` (`Luo uusi rajapintatunnus`)
+4. Please note the `User ID` (`Käyttäjätunniste`) and `Key` (`Avain`) generated. You will need them later. 
+
+If you are working with an Odoo integrator, just provide the credentials to them and go on with your day. They'll know what to do with them :D
 
 ### API resource access rights
-1. Click `API resource access rights`
+1. Click `API resource access rights` (`Rajapintaresurssien käyttöoikeudet`)
 2. Allow the necessary permissions
 
 Depending on what you want the integration to do, you'll need these.
 **If you are happy with the default permissions, you can skip to [Odoo section](#Odoo).**
 
-(TODO: instructions for using a *Finished integration*, `Futural Odoo`)
+(*TODO: instructions for using a Finished integration "Futural Odoo"*)
 
 #### Access rights: Customers
 For managing customers

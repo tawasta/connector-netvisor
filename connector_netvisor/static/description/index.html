@@ -385,28 +385,46 @@ to and imported from Netvisor only when
 <ul class="simple">
 <li><a class="reference internal" href="#use-cases-context" id="toc-entry-1">Use Cases / Context</a></li>
 <li><a class="reference internal" href="#configuration" id="toc-entry-2">Configuration</a><ul>
-<li><a class="reference internal" href="#odoo" id="toc-entry-3">Odoo</a></li>
-<li><a class="reference internal" href="#netvisor" id="toc-entry-4">Netvisor</a></li>
+<li><a class="reference internal" href="#netvisor-configuration" id="toc-entry-3">Netvisor configuration</a><ul>
+<li><a class="reference internal" href="#creating-api-keys" id="toc-entry-4">Creating API keys</a></li>
+<li><a class="reference internal" href="#api-resource-access-rights" id="toc-entry-5">API resource access rights</a><ul>
+<li><a class="reference internal" href="#access-rights-customers" id="toc-entry-6">Access rights: Customers</a></li>
+<li><a class="reference internal" href="#access-rights-sale-orders-and-invoices" id="toc-entry-7">Access rights: Sale orders and invoices</a></li>
+<li><a class="reference internal" href="#access-rights-product" id="toc-entry-8">Access rights: Product</a></li>
+<li><a class="reference internal" href="#access-rights-purchase-orders-and-invoices" id="toc-entry-9">Access rights: Purchase orders and invoices</a></li>
+<li><a class="reference internal" href="#access-rights-vendors" id="toc-entry-10">Access rights: Vendors</a></li>
+<li><a class="reference internal" href="#access-rights-cost-objects" id="toc-entry-11">Access rights: Cost objects</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#usage" id="toc-entry-5">Usage</a><ul>
-<li><a class="reference internal" href="#backend" id="toc-entry-6">Backend</a></li>
-<li><a class="reference internal" href="#customers-and-products" id="toc-entry-7">Customers and products</a></li>
-<li><a class="reference internal" href="#sale-invoices" id="toc-entry-8">Sale invoices</a></li>
-<li><a class="reference internal" href="#scheduled-actions" id="toc-entry-9">Scheduled actions</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#development" id="toc-entry-10">Development</a><ul>
-<li><a class="reference internal" href="#tests" id="toc-entry-11">Tests</a></li>
+<li><a class="reference internal" href="#odoo-configuration" id="toc-entry-12">Odoo configuration</a><ul>
+<li><a class="reference internal" href="#server-instance-configuration" id="toc-entry-13">Server / instance configuration</a></li>
+<li><a class="reference internal" href="#integration-configuration" id="toc-entry-14">Integration configuration</a></li>
+<li><a class="reference internal" href="#integration-behaviour-configuration" id="toc-entry-15">Integration behaviour configuration</a></li>
+<li><a class="reference internal" href="#schedulers-configuration" id="toc-entry-16">Schedulers configuration</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#known-issues-roadmap" id="toc-entry-12">Known issues / Roadmap</a></li>
-<li><a class="reference internal" href="#changelog" id="toc-entry-13">Changelog</a></li>
-<li><a class="reference internal" href="#bug-tracker" id="toc-entry-14">Bug Tracker</a></li>
-<li><a class="reference internal" href="#credits" id="toc-entry-15">Credits</a><ul>
-<li><a class="reference internal" href="#authors" id="toc-entry-16">Authors</a></li>
-<li><a class="reference internal" href="#contributors" id="toc-entry-17">Contributors</a></li>
-<li><a class="reference internal" href="#maintainers" id="toc-entry-18">Maintainers</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#usage" id="toc-entry-17">Usage</a><ul>
+<li><a class="reference internal" href="#backend" id="toc-entry-18">Backend</a></li>
+<li><a class="reference internal" href="#customers-and-products" id="toc-entry-19">Customers and products</a></li>
+<li><a class="reference internal" href="#sale-invoices" id="toc-entry-20">Sale invoices</a></li>
+<li><a class="reference internal" href="#scheduled-actions" id="toc-entry-21">Scheduled actions</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#development" id="toc-entry-22">Development</a><ul>
+<li><a class="reference internal" href="#tests" id="toc-entry-23">Tests</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#known-issues-roadmap" id="toc-entry-24">Known issues / Roadmap</a></li>
+<li><a class="reference internal" href="#changelog" id="toc-entry-25">Changelog</a></li>
+<li><a class="reference internal" href="#bug-tracker" id="toc-entry-26">Bug Tracker</a></li>
+<li><a class="reference internal" href="#credits" id="toc-entry-27">Credits</a><ul>
+<li><a class="reference internal" href="#authors" id="toc-entry-28">Authors</a></li>
+<li><a class="reference internal" href="#contributors" id="toc-entry-29">Contributors</a></li>
+<li><a class="reference internal" href="#maintainers" id="toc-entry-30">Maintainers</a></li>
 </ul>
 </li>
 </ul>
@@ -431,64 +449,156 @@ invoicing in Odoo. This module keeps the two in sync.</p>
 </div>
 <div class="section" id="configuration">
 <h1><a class="toc-backref" href="#toc-entry-2">Configuration</a></h1>
-<div class="section" id="odoo">
-<h2><a class="toc-backref" href="#toc-entry-3">Odoo</a></h2>
+<div class="section" id="netvisor-configuration">
+<h2><a class="toc-backref" href="#toc-entry-3">Netvisor configuration</a></h2>
+<div class="section" id="creating-api-keys">
+<h3><a class="toc-backref" href="#toc-entry-4">Creating API keys</a></h3>
+<ol class="arabic simple">
+<li>Go to <a class="reference external" href="https://login.netvisor.fi/">https://login.netvisor.fi/</a> and login</li>
+<li>From top-left (your company name) go to <tt class="docutils literal">API identifiers</tt></li>
+<li>Click <tt class="docutils literal">Create new API identifier</tt></li>
+<li>Please note the <tt class="docutils literal">User ID</tt> and <tt class="docutils literal">Key</tt> generated. You will need them
+later</li>
+</ol>
+</div>
+<div class="section" id="api-resource-access-rights">
+<h3><a class="toc-backref" href="#toc-entry-5">API resource access rights</a></h3>
+<ol class="arabic simple">
+<li>Click <tt class="docutils literal">API resource access rights</tt></li>
+<li>Allow the necessary permissions</li>
+</ol>
+<p>Depending on what you want the integration to do, you’ll need these.
+<strong>If you are happy with the default permissions, you can skip to</strong> <a class="reference external" href="#Odoo">Odoo
+section</a><strong>.</strong></p>
+<p>(TODO: instructions for using a <em>Finished integration</em>,
+<tt class="docutils literal">Futural Odoo</tt>)</p>
+<div class="section" id="access-rights-customers">
+<h4><a class="toc-backref" href="#toc-entry-6">Access rights: Customers</a></h4>
+<p>For managing customers</p>
+<pre class="literal-block">
+- customerlist.nv
+- getcustomer.nv
+- customer.nv
+</pre>
+</div>
+<div class="section" id="access-rights-sale-orders-and-invoices">
+<h4><a class="toc-backref" href="#toc-entry-7">Access rights: Sale orders and invoices</a></h4>
+<p>For creating and reading sale orders and invoices</p>
+<pre class="literal-block">
+- salesinvoicelist.nv
+- getorder.nv
+- getsalesinvoice.nv
+- salesinvoice.nv
+- updatesalesinvoicestatus.nv
+- matchcreditnote.nv
+</pre>
+</div>
+<div class="section" id="access-rights-product">
+<h4><a class="toc-backref" href="#toc-entry-8">Access rights: Product</a></h4>
+<p>For managing products</p>
+<pre class="literal-block">
+- productlist.nv
+- getproduct.nv
+- product.nv
+</pre>
+</div>
+<div class="section" id="access-rights-purchase-orders-and-invoices">
+<h4><a class="toc-backref" href="#toc-entry-9">Access rights: Purchase orders and invoices</a></h4>
+<p>For creating and reading purchase orders and invoices</p>
+<pre class="literal-block">
+- purchaseinvoicelist.nv
+- getpurchaseinvoice.nv
+- purchaseinvoice.nv
+</pre>
+</div>
+<div class="section" id="access-rights-vendors">
+<h4><a class="toc-backref" href="#toc-entry-10">Access rights: Vendors</a></h4>
+<p>For managing vendors</p>
+<pre class="literal-block">
+- getvendor.nv
+- vendor.nv
+</pre>
+</div>
+<div class="section" id="access-rights-cost-objects">
+<h4><a class="toc-backref" href="#toc-entry-11">Access rights: Cost objects</a></h4>
+<p>For using dimensioning</p>
+<pre class="literal-block">
+- dimensionlist.nv
+- dimensionitem.nv
+</pre>
+</div>
+</div>
+</div>
+<div class="section" id="odoo-configuration">
+<h2><a class="toc-backref" href="#toc-entry-12">Odoo configuration</a></h2>
+<div class="section" id="server-instance-configuration">
+<h3><a class="toc-backref" href="#toc-entry-13">Server / instance configuration</a></h3>
+<p>The connector requires queue jobs for asynchronous tasks. Please see
+<a class="reference external" href="https://github.com/OCA/queue/tree/19.0/queue_job">https://github.com/OCA/queue/tree/19.0/queue_job</a> for more information,
+if job queue isn’t familiar for you.</p>
 <p><strong>IMPORTANT!</strong> Never use more than one (1) worker for
-root.netvisor.export_invoice channel. This may cause Netvisor to assign
-the same invoice number to multiple invoices. You can set multiple
-workers for other channels e.g.:</p>
+root.netvisor.export_invoice channel. As Netvisor doesn’t check for
+overlapping invoice numbers, sending multiple invoices at the same tame
+may cause Netvisor to assign the same invoice number to multiple
+invoices. You can set multiple workers for other channels e.g.:</p>
 <pre class="code ini literal-block">
 <span class="k">[queue_job]</span><span class="w">
 </span><span class="na">channels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">root:4,root.netvisor:4,root.netvisor.export_invoice:1</span>
 </pre>
-<p>After installing the module, create a Netvisor Backend-record for each
-company.</p>
-<p>If you want to use dimensions, go to Settings and enable “Netvisor
-dimensions”.</p>
 </div>
-<div class="section" id="netvisor">
-<h2><a class="toc-backref" href="#toc-entry-4">Netvisor</a></h2>
-<p>In Netvisor, go to Settings -&gt; API -&gt; API identifiers. Create new API
-identifier for Odoo and give it the following rights in API resource
-access rights:</p>
-<ul class="simple">
-<li>customerlist.nv</li>
-<li>getcustomer.nv</li>
-<li>customer.nv</li>
-<li>salesinvoicelist.nv</li>
-<li>getorder.nv</li>
-<li>getsalesinvoice.nv</li>
-<li>salesinvoice.nv</li>
-<li>updatesalesinvoicestatus.nv</li>
-<li>matchcreditnote.nv</li>
-<li>productlist.nv</li>
-<li>getproduct.nv</li>
-<li>product.nv</li>
-<li>purchaseinvoicelist.nv</li>
-<li>getpurchaseinvoice.nv</li>
-<li>purchaseinvoice.nv</li>
-<li>getvendor.nv</li>
-<li>vendor.nv</li>
-<li>dimensionlist.nv</li>
-<li>dimensionitem.nv</li>
-</ul>
+<div class="section" id="integration-configuration">
+<h3><a class="toc-backref" href="#toc-entry-14">Integration configuration</a></h3>
+<p>Please check that your company has business code (y-tunnus) set. If not,
+you will get an error when testing the connection.</p>
+<ol class="arabic simple">
+<li>Install the module <tt class="docutils literal">Netvisor connector</tt> from Apps</li>
+<li>Create a Netvisor Backend for each of your companies from <em>Connectors
+&gt; Netvisor &gt; Netvisor Backend</em> <img alt="image1" src="https://raw.githubusercontent.com/tawasta/connector-netvisor/19.0/connector_netvisor/static/description/odoo_netvisor_backend.png" /></li>
+<li>Fill the required fields <strong>Partner ID:</strong> your Netvisor partner ID
+<strong>Partner Key:</strong> your Netvisor partner Key <strong>Customer ID</strong> the User
+ID from <a class="reference external" href="#Creating">Creating API keys</a> section <strong>Customer Key</strong>
+the Key from <a class="reference external" href="#Creating">Creating API keys</a> section</li>
+<li>Click <tt class="docutils literal">Test authentication</tt></li>
+</ol>
+<p><img alt="image2" src="https://raw.githubusercontent.com/tawasta/connector-netvisor/19.0/connector_netvisor/static/description/odoo_netvisor_backend_test.png" /></p>
+<p>If something is wrong, you should get an error message telling what. If
+you get a success message, you are good to go!</p>
+</div>
+<div class="section" id="integration-behaviour-configuration">
+<h3><a class="toc-backref" href="#toc-entry-15">Integration behaviour configuration</a></h3>
+<p>As you might have noticed in the previous step, the <strong>Netvisor Backend</strong>
+you created has a lots of settings below the credentials.</p>
+<p>They are categorized by the function: <em>Sale invoices</em>, <em>Purchase
+invoices</em>, <em>Payments</em>, <em>Customers</em>, <em>Suppliers</em>, <em>Products</em>,
+<em>Dimensions</em>. Feel free to check them out and read field-spesific help
+texts to tweak how the integration should work for you.</p>
+<p><img alt="image3" src="https://raw.githubusercontent.com/tawasta/connector-netvisor/19.0/connector_netvisor/static/description/odoo_netvisor_backend_settings.png" /></p>
+</div>
+<div class="section" id="schedulers-configuration">
+<h3><a class="toc-backref" href="#toc-entry-16">Schedulers configuration</a></h3>
+<p>In the top of the <strong>Netvisor Backend</strong> you can see
+<strong>Schedulers</strong>-button. By clicking that you can see what scheduled
+actions the integration does, when, and how often. You can configure
+them to your liking (or disable some, if you wish).</p>
+<p><img alt="image4" src="https://raw.githubusercontent.com/tawasta/connector-netvisor/19.0/connector_netvisor/static/description/odoo_netvisor_backend_schedulers.png" /></p>
+</div>
 </div>
 </div>
 <div class="section" id="usage">
-<h1><a class="toc-backref" href="#toc-entry-5">Usage</a></h1>
+<h1><a class="toc-backref" href="#toc-entry-17">Usage</a></h1>
 <div class="section" id="backend">
-<h2><a class="toc-backref" href="#toc-entry-6">Backend</a></h2>
+<h2><a class="toc-backref" href="#toc-entry-18">Backend</a></h2>
 <p>On the Netvisor backend you can test the authentication, import
 customers, suppliers, products, dimensions, payments and purchase
 invoices, and export all products of the backend’s company.</p>
 </div>
 <div class="section" id="customers-and-products">
-<h2><a class="toc-backref" href="#toc-entry-7">Customers and products</a></h2>
+<h2><a class="toc-backref" href="#toc-entry-19">Customers and products</a></h2>
 <p>Customers and products can be exported to and imported from Netvisor
 with the buttons on their forms.</p>
 </div>
 <div class="section" id="sale-invoices">
-<h2><a class="toc-backref" href="#toc-entry-8">Sale invoices</a></h2>
+<h2><a class="toc-backref" href="#toc-entry-20">Sale invoices</a></h2>
 <p>When a sale invoice is confirmed, it is sent to Netvisor if automatic
 sending is enabled on the backend. Otherwise use the “Send to Netvisor”
 button.</p>
@@ -497,7 +607,7 @@ from Odoo, it is marked as sent in Netvisor, so that Netvisor will not
 send it again.</p>
 </div>
 <div class="section" id="scheduled-actions">
-<h2><a class="toc-backref" href="#toc-entry-9">Scheduled actions</a></h2>
+<h2><a class="toc-backref" href="#toc-entry-21">Scheduled actions</a></h2>
 <ul class="simple">
 <li>Netvisor: Update invoice status</li>
 <li>Netvisor: Import payments</li>
@@ -507,9 +617,9 @@ send it again.</p>
 </div>
 </div>
 <div class="section" id="development">
-<h1><a class="toc-backref" href="#toc-entry-10">Development</a></h1>
+<h1><a class="toc-backref" href="#toc-entry-22">Development</a></h1>
 <div class="section" id="tests">
-<h2><a class="toc-backref" href="#toc-entry-11">Tests</a></h2>
+<h2><a class="toc-backref" href="#toc-entry-23">Tests</a></h2>
 <p>The tests replace the Netvisor API with a fake one: no request leaves
 Odoo.</p>
 <p>The expected XML and the API responses in <tt class="docutils literal">tests/fixtures</tt> come from
@@ -519,7 +629,7 @@ not from the current templates. Elements filled by the optional
 </div>
 </div>
 <div class="section" id="known-issues-roadmap">
-<h1><a class="toc-backref" href="#toc-entry-12">Known issues / Roadmap</a></h1>
+<h1><a class="toc-backref" href="#toc-entry-24">Known issues / Roadmap</a></h1>
 <ul class="simple">
 <li>Drop the <tt class="docutils literal">account_invoice_transmit_method</tt> dependency</li>
 <li>Support several sales taxes per product (only the first tax of the
@@ -527,7 +637,7 @@ backend’s company is exported)</li>
 </ul>
 </div>
 <div class="section" id="changelog">
-<h1><a class="toc-backref" href="#toc-entry-13">Changelog</a></h1>
+<h1><a class="toc-backref" href="#toc-entry-25">Changelog</a></h1>
 <p>19.0.1.1.0 (2026-12-30)</p>
 <ul class="simple">
 <li>Move optional fields/functionalities to bridge modules:
@@ -555,7 +665,7 @@ stays marked as sent; an empty list is returned as an empty list</li>
 <p>Migration to 19.0</p>
 </div>
 <div class="section" id="bug-tracker">
-<h1><a class="toc-backref" href="#toc-entry-14">Bug Tracker</a></h1>
+<h1><a class="toc-backref" href="#toc-entry-26">Bug Tracker</a></h1>
 <p>Bugs are tracked on <a class="reference external" href="https://github.com/tawasta/connector-netvisor/issues">GitHub Issues</a>.
 In case of trouble, please check there if your issue has already been reported.
 If you spotted it first, help us to smash it by providing a detailed and welcomed
@@ -563,15 +673,15 @@ If you spotted it first, help us to smash it by providing a detailed and welcome
 <p>Do not contact contributors directly about support or help with technical issues.</p>
 </div>
 <div class="section" id="credits">
-<h1><a class="toc-backref" href="#toc-entry-15">Credits</a></h1>
+<h1><a class="toc-backref" href="#toc-entry-27">Credits</a></h1>
 <div class="section" id="authors">
-<h2><a class="toc-backref" href="#toc-entry-16">Authors</a></h2>
+<h2><a class="toc-backref" href="#toc-entry-28">Authors</a></h2>
 <ul class="simple">
 <li>Futural</li>
 </ul>
 </div>
 <div class="section" id="contributors">
-<h2><a class="toc-backref" href="#toc-entry-17">Contributors</a></h2>
+<h2><a class="toc-backref" href="#toc-entry-29">Contributors</a></h2>
 <ul class="simple">
 <li><a class="reference external" href="https://futural.fi">Futural Oy</a>:<ul>
 <li>Jarmo Kortetjärvi &lt;<a class="reference external" href="mailto:jarmo.kortetjarvi&#64;futural.fi">jarmo.kortetjarvi&#64;futural.fi</a>&gt;</li>
@@ -580,7 +690,7 @@ If you spotted it first, help us to smash it by providing a detailed and welcome
 </ul>
 </div>
 <div class="section" id="maintainers">
-<h2><a class="toc-backref" href="#toc-entry-18">Maintainers</a></h2>
+<h2><a class="toc-backref" href="#toc-entry-30">Maintainers</a></h2>
 <p>This module is part of the <a class="reference external" href="https://github.com/tawasta/connector-netvisor/tree/19.0/connector_netvisor">tawasta/connector-netvisor</a> project on GitHub.</p>
 <p>You are welcome to contribute.</p>
 </div>

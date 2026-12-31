@@ -7,7 +7,7 @@
 3. Click `Create new API identifier` (`Luo uusi rajapintatunnus`)
 4. Please note the `User ID` (`Käyttäjätunniste`) and `Key` (`Avain`) generated. You will need them later. 
 
-If you are working with an Odoo integrator, just provide the credentials to them and go on with your day. They'll know what to do with them :D
+If you are working with an Odoo integrator, just provide the credentials to them and go on with your day. They'll know what to do :D
 
 ### API resource access rights
 1. Click `API resource access rights` (`Rajapintaresurssien käyttöoikeudet`)
@@ -100,8 +100,8 @@ Please check that your company has business code (y-tunnus) set. If not, you wil
 3. Fill the required fields
     **Partner ID:** your Netvisor partner ID
     **Partner Key:** your Netvisor partner Key
-    **Customer ID** the User ID from [Creating API keys](#Creating) section
-    **Customer Key** the Key from [Creating API keys](#Creating) section
+    **Customer ID** the User ID from [Creating API keys](#creating-api-keys) section
+    **Customer Key** the Key from [Creating API keys](#creating-api-keys) section
 4. Click `Test authentication`
 
 ![](../static/description/odoo_netvisor_backend_test.png)

@@ -63,51 +63,166 @@ You will be able to:
 Configuration
 =============
 
-Odoo
-----
+Netvisor configuration
+----------------------
+
+Creating API keys
+~~~~~~~~~~~~~~~~~
+
+1. Go to https://login.netvisor.fi/ and login
+2. From top-left (your company name) go to ``API identifiers``
+3. Click ``Create new API identifier``
+4. Please note the ``User ID`` and ``Key`` generated. You will need them
+   later
+
+API resource access rights
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. Click ``API resource access rights``
+2. Allow the necessary permissions
+
+Depending on what you want the integration to do, you'll need these.
+**If you are happy with the default permissions, you can skip to** `Odoo
+section <#Odoo>`__\ **.**
+
+(TODO: instructions for using a *Finished integration*,
+``Futural Odoo``)
+
+Access rights: Customers
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+For managing customers
+
+::
+
+   - customerlist.nv
+   - getcustomer.nv
+   - customer.nv
+
+Access rights: Sale orders and invoices
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+For creating and reading sale orders and invoices
+
+::
+
+   - salesinvoicelist.nv
+   - getorder.nv
+   - getsalesinvoice.nv
+   - salesinvoice.nv
+   - updatesalesinvoicestatus.nv
+   - matchcreditnote.nv
+
+Access rights: Product
+^^^^^^^^^^^^^^^^^^^^^^
+
+For managing products
+
+::
+
+   - productlist.nv
+   - getproduct.nv
+   - product.nv
+
+Access rights: Purchase orders and invoices
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+For creating and reading purchase orders and invoices
+
+::
+
+   - purchaseinvoicelist.nv
+   - getpurchaseinvoice.nv
+   - purchaseinvoice.nv
+
+Access rights: Vendors
+^^^^^^^^^^^^^^^^^^^^^^
+
+For managing vendors
+
+::
+
+   - getvendor.nv
+   - vendor.nv
+
+Access rights: Cost objects
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+For using dimensioning
+
+::
+
+   - dimensionlist.nv
+   - dimensionitem.nv
+
+Odoo configuration
+------------------
+
+Server / instance configuration
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The connector requires queue jobs for asynchronous tasks. Please see
+https://github.com/OCA/queue/tree/19.0/queue_job for more information,
+if job queue isn't familiar for you.
 
 **IMPORTANT!** Never use more than one (1) worker for
-root.netvisor.export_invoice channel. This may cause Netvisor to assign
-the same invoice number to multiple invoices. You can set multiple
-workers for other channels e.g.:
+root.netvisor.export_invoice channel. As Netvisor doesn't check for
+overlapping invoice numbers, sending multiple invoices at the same tame
+may cause Netvisor to assign the same invoice number to multiple
+invoices. You can set multiple workers for other channels e.g.:
 
 .. code:: ini
 
    [queue_job]
    channels = root:4,root.netvisor:4,root.netvisor.export_invoice:1
 
-After installing the module, create a Netvisor Backend-record for each
-company.
+Integration configuration
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
-If you want to use dimensions, go to Settings and enable "Netvisor
-dimensions".
+Please check that your company has business code (y-tunnus) set. If not,
+you will get an error when testing the connection.
 
-Netvisor
---------
+1. Install the module ``Netvisor connector`` from Apps
+2. Create a Netvisor Backend for each of your companies from *Connectors
+   > Netvisor > Netvisor Backend* |image1|
+3. Fill the required fields **Partner ID:** your Netvisor partner ID
+   **Partner Key:** your Netvisor partner Key **Customer ID** the User
+   ID from `Creating API keys <#Creating>`__ section **Customer Key**
+   the Key from `Creating API keys <#Creating>`__ section
+4. Click ``Test authentication``
 
-In Netvisor, go to Settings -> API -> API identifiers. Create new API
-identifier for Odoo and give it the following rights in API resource
-access rights:
+|image2|
 
-- customerlist.nv
-- getcustomer.nv
-- customer.nv
-- salesinvoicelist.nv
-- getorder.nv
-- getsalesinvoice.nv
-- salesinvoice.nv
-- updatesalesinvoicestatus.nv
-- matchcreditnote.nv
-- productlist.nv
-- getproduct.nv
-- product.nv
-- purchaseinvoicelist.nv
-- getpurchaseinvoice.nv
-- purchaseinvoice.nv
-- getvendor.nv
-- vendor.nv
-- dimensionlist.nv
-- dimensionitem.nv
+If something is wrong, you should get an error message telling what. If
+you get a success message, you are good to go!
+
+Integration behaviour configuration
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+As you might have noticed in the previous step, the **Netvisor Backend**
+you created has a lots of settings below the credentials.
+
+They are categorized by the function: *Sale invoices*, *Purchase
+invoices*, *Payments*, *Customers*, *Suppliers*, *Products*,
+*Dimensions*. Feel free to check them out and read field-spesific help
+texts to tweak how the integration should work for you.
+
+|image3|
+
+Schedulers configuration
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+In the top of the **Netvisor Backend** you can see
+**Schedulers**-button. By clicking that you can see what scheduled
+actions the integration does, when, and how often. You can configure
+them to your liking (or disable some, if you wish).
+
+|image4|
+
+.. |image1| image:: https://raw.githubusercontent.com/tawasta/connector-netvisor/19.0/connector_netvisor/static/description/odoo_netvisor_backend.png
+.. |image2| image:: https://raw.githubusercontent.com/tawasta/connector-netvisor/19.0/connector_netvisor/static/description/odoo_netvisor_backend_test.png
+.. |image3| image:: https://raw.githubusercontent.com/tawasta/connector-netvisor/19.0/connector_netvisor/static/description/odoo_netvisor_backend_settings.png
+.. |image4| image:: https://raw.githubusercontent.com/tawasta/connector-netvisor/19.0/connector_netvisor/static/description/odoo_netvisor_backend_schedulers.png
 
 Usage
 =====

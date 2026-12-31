@@ -12,3 +12,9 @@ You will be able to:
 - Use dimensions in sale invoices
 - Import purchase invoices from Netvisor
 - Export the status of purchase invoices to Netvisor
+
+If you need internal invoice descriptions, install `account_invoice_description`.
+
+If you need overdue interests, install `account_invoice_overdue_interest`.
+
+If you need partner name extension, install `res_partner_name_extension`.

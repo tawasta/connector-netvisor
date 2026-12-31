@@ -371,15 +371,6 @@ ul.auto-toc {
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
 <p><a class="reference external image-reference" href="https://odoo-community.org/page/development-status"><img alt="Beta" src="https://img.shields.io/badge/maturity-Beta-yellow.png" /></a> <a class="reference external image-reference" href="http://www.gnu.org/licenses/agpl-3.0-standalone.html"><img alt="License: AGPL-3" src="https://img.shields.io/badge/licence-AGPL--3-blue.png" /></a> <a class="reference external image-reference" href="https://github.com/tawasta/connector-netvisor/tree/19.0/connector_netvisor"><img alt="tawasta/connector-netvisor" src="https://img.shields.io/badge/github-tawasta%2Fconnector--netvisor-lightgray.png?logo=github" /></a></p>
 <p>Integration between Odoo and Netvisor.</p>
-<p>The invoice description (<tt class="docutils literal">account_invoice_description</tt>) is sent to
-Netvisor only when <tt class="docutils literal">connector_netvisor_invoice_description</tt> is
-installed.</p>
-<p>The overdue interest (<tt class="docutils literal">account_invoice_overdue_interest</tt>) is sent to
-Netvisor only when <tt class="docutils literal">connector_netvisor_invoice_overdue_interest</tt> is
-installed.</p>
-<p>The partner name extension (<tt class="docutils literal">res_partner_name_extension</tt>) is exported
-to and imported from Netvisor only when
-<tt class="docutils literal">connector_netvisor_partner_name_extension</tt> is installed.</p>
 <p><strong>Table of contents</strong></p>
 <div class="contents local topic" id="contents">
 <ul class="simple">
@@ -446,6 +437,12 @@ invoicing in Odoo. This module keeps the two in sync.</p>
 <li>Import purchase invoices from Netvisor</li>
 <li>Export the status of purchase invoices to Netvisor</li>
 </ul>
+<p>If you need internal invoice descriptions, install
+<tt class="docutils literal">account_invoice_description</tt>.</p>
+<p>If you need overdue interests, install
+<tt class="docutils literal">account_invoice_overdue_interest</tt>.</p>
+<p>If you need partner name extension, install
+<tt class="docutils literal">res_partner_name_extension</tt>.</p>
 </div>
 <div class="section" id="configuration">
 <h1><a class="toc-backref" href="#toc-entry-2">Configuration</a></h1>
@@ -455,23 +452,26 @@ invoicing in Odoo. This module keeps the two in sync.</p>
 <h3><a class="toc-backref" href="#toc-entry-4">Creating API keys</a></h3>
 <ol class="arabic simple">
 <li>Go to <a class="reference external" href="https://login.netvisor.fi/">https://login.netvisor.fi/</a> and login</li>
-<li>From top-left (your company name) go to <tt class="docutils literal">API identifiers</tt></li>
-<li>Click <tt class="docutils literal">Create new API identifier</tt></li>
-<li>Please note the <tt class="docutils literal">User ID</tt> and <tt class="docutils literal">Key</tt> generated. You will need them
-later</li>
+<li>From top-left (your company name) go to <tt class="docutils literal">API identifiers</tt>
+(<tt class="docutils literal">Ohjelmistorajapintatunnukset</tt>)</li>
+<li>Click <tt class="docutils literal">Create new API identifier</tt> (<tt class="docutils literal">Luo uusi rajapintatunnus</tt>)</li>
+<li>Please note the <tt class="docutils literal">User ID</tt> (<tt class="docutils literal">Käyttäjätunniste</tt>) and <tt class="docutils literal">Key</tt>
+(<tt class="docutils literal">Avain</tt>) generated. You will need them later.</li>
 </ol>
+<p>If you are working with an Odoo integrator, just provide the credentials
+to them and go on with your day. They’ll know what to do :D</p>
 </div>
 <div class="section" id="api-resource-access-rights">
 <h3><a class="toc-backref" href="#toc-entry-5">API resource access rights</a></h3>
 <ol class="arabic simple">
-<li>Click <tt class="docutils literal">API resource access rights</tt></li>
+<li>Click <tt class="docutils literal">API resource access rights</tt>
+(<tt class="docutils literal">Rajapintaresurssien käyttöoikeudet</tt>)</li>
 <li>Allow the necessary permissions</li>
 </ol>
 <p>Depending on what you want the integration to do, you’ll need these.
 <strong>If you are happy with the default permissions, you can skip to</strong> <a class="reference external" href="#Odoo">Odoo
 section</a><strong>.</strong></p>
-<p>(TODO: instructions for using a <em>Finished integration</em>,
-<tt class="docutils literal">Futural Odoo</tt>)</p>
+<p>(<em>TODO: instructions for using a Finished integration “Futural Odoo”</em>)</p>
 <div class="section" id="access-rights-customers">
 <h4><a class="toc-backref" href="#toc-entry-6">Access rights: Customers</a></h4>
 <p>For managing customers</p>
@@ -556,8 +556,8 @@ you will get an error when testing the connection.</p>
 &gt; Netvisor &gt; Netvisor Backend</em> <img alt="image1" src="https://raw.githubusercontent.com/tawasta/connector-netvisor/19.0/connector_netvisor/static/description/odoo_netvisor_backend.png" /></li>
 <li>Fill the required fields <strong>Partner ID:</strong> your Netvisor partner ID
 <strong>Partner Key:</strong> your Netvisor partner Key <strong>Customer ID</strong> the User
-ID from <a class="reference external" href="#Creating">Creating API keys</a> section <strong>Customer Key</strong>
-the Key from <a class="reference external" href="#Creating">Creating API keys</a> section</li>
+ID from <a class="reference external" href="#creating-api-keys">Creating API keys</a> section <strong>Customer
+Key</strong> the Key from <a class="reference external" href="#creating-api-keys">Creating API keys</a> section</li>
 <li>Click <tt class="docutils literal">Test authentication</tt></li>
 </ol>
 <p><img alt="image2" src="https://raw.githubusercontent.com/tawasta/connector-netvisor/19.0/connector_netvisor/static/description/odoo_netvisor_backend_test.png" /></p>

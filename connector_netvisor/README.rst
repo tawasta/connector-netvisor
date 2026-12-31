@@ -24,18 +24,6 @@ Netvisor connector
 
 Integration between Odoo and Netvisor.
 
-The invoice description (``account_invoice_description``) is sent to
-Netvisor only when ``connector_netvisor_invoice_description`` is
-installed.
-
-The overdue interest (``account_invoice_overdue_interest``) is sent to
-Netvisor only when ``connector_netvisor_invoice_overdue_interest`` is
-installed.
-
-The partner name extension (``res_partner_name_extension``) is exported
-to and imported from Netvisor only when
-``connector_netvisor_partner_name_extension`` is installed.
-
 **Table of contents**
 
 .. contents::
@@ -60,6 +48,15 @@ You will be able to:
 - Import purchase invoices from Netvisor
 - Export the status of purchase invoices to Netvisor
 
+If you need internal invoice descriptions, install
+``account_invoice_description``.
+
+If you need overdue interests, install
+``account_invoice_overdue_interest``.
+
+If you need partner name extension, install
+``res_partner_name_extension``.
+
 Configuration
 =============
 
@@ -71,22 +68,26 @@ Creating API keys
 
 1. Go to https://login.netvisor.fi/ and login
 2. From top-left (your company name) go to ``API identifiers``
-3. Click ``Create new API identifier``
-4. Please note the ``User ID`` and ``Key`` generated. You will need them
-   later
+   (``Ohjelmistorajapintatunnukset``)
+3. Click ``Create new API identifier`` (``Luo uusi rajapintatunnus``)
+4. Please note the ``User ID`` (``Käyttäjätunniste``) and ``Key``
+   (``Avain``) generated. You will need them later.
+
+If you are working with an Odoo integrator, just provide the credentials
+to them and go on with your day. They'll know what to do :D
 
 API resource access rights
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 1. Click ``API resource access rights``
+   (``Rajapintaresurssien käyttöoikeudet``)
 2. Allow the necessary permissions
 
 Depending on what you want the integration to do, you'll need these.
 **If you are happy with the default permissions, you can skip to** `Odoo
 section <#Odoo>`__\ **.**
 
-(TODO: instructions for using a *Finished integration*,
-``Futural Odoo``)
+(*TODO: instructions for using a Finished integration "Futural Odoo"*)
 
 Access rights: Customers
 ^^^^^^^^^^^^^^^^^^^^^^^^
@@ -187,8 +188,8 @@ you will get an error when testing the connection.
    > Netvisor > Netvisor Backend* |image1|
 3. Fill the required fields **Partner ID:** your Netvisor partner ID
    **Partner Key:** your Netvisor partner Key **Customer ID** the User
-   ID from `Creating API keys <#Creating>`__ section **Customer Key**
-   the Key from `Creating API keys <#Creating>`__ section
+   ID from `Creating API keys <#creating-api-keys>`__ section **Customer
+   Key** the Key from `Creating API keys <#creating-api-keys>`__ section
 4. Click ``Test authentication``
 
 |image2|

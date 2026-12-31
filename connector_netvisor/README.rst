@@ -83,9 +83,11 @@ API resource access rights
    (``Rajapintaresurssien käyttöoikeudet``)
 2. Allow the necessary permissions
 
-Depending on what you want the integration to do, you'll need these.
+Depending on what you want to do with the integration, you might want to
+alter the access rights.
+
 **If you are happy with the default permissions, you can skip to** `Odoo
-section <#Odoo>`__\ **.**
+configuration <#odoo-configuration>`__\ **.**
 
 (*TODO: instructions for using a Finished integration "Futural Odoo"*)
 

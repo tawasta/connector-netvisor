@@ -13,8 +13,9 @@ If you are working with an Odoo integrator, just provide the credentials to them
 1. Click `API resource access rights` (`Rajapintaresurssien käyttöoikeudet`)
 2. Allow the necessary permissions
 
-Depending on what you want the integration to do, you'll need these.
-**If you are happy with the default permissions, you can skip to [Odoo section](#Odoo).**
+Depending on what you want to do with the integration, you might want to alter the access rights.
+
+**If you are happy with the default permissions, you can skip to [Odoo configuration](#odoo-configuration).**
 
 (*TODO: instructions for using a Finished integration "Futural Odoo"*)
 
